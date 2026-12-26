@@ -29,7 +29,7 @@ The app is configured for Vercel's Python runtime. In the Vercel dashboard:
 2. Keep the project root set to `/` and the production branch set to `main`.
 3. Choose a project name (for example, `it-man-quizz`) and deploy. Vercel will assign an available `*.vercel.app` address.
 
-The Python version and FastAPI entrypoint are pinned in `.python-version` and `pyproject.toml`. The app serves its UI and API from the same FastAPI application, so no separate frontend build or environment variables are required.
+The Python version and FastAPI dependency/entrypoint are declared in `.python-version` and `pyproject.toml`. The app serves its UI and API from the same FastAPI application, so no separate frontend build or environment variables are required.
 
 The Dockerfile and `render.yaml` remain available for other hosting options. Before making a deployment public, review the study content and confirm that it is appropriate to publish.
 
