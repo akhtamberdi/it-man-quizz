@@ -89,7 +89,8 @@ function renderLibrary(filter = "") {
   );
   appRoot.innerHTML = `
     <span class="eyebrow">COURSE CONTENT</span><h1>Lecture library</h1>
-    <p class="page-intro">Choose a topic to review a plain-language explanation, key takeaways, and concepts worth remembering.</p>
+    <p class="page-intro">Choose a topic to review slide-referenced notes, worked examples, key takeaways, and concepts worth remembering.</p>
+    <aside class="coverage-note"><strong>Course coverage</strong><span>Provided materials cover Weeks 1–6 and 8–11. Week 7 and later materials were not provided.</span></aside>
     <div class="toolbar"><input class="search-input" id="lecture-search" placeholder="Search lectures or topics…" value="${escapeHtml(filter)}" aria-label="Search lectures"></div>
     <section class="lecture-grid">${matches.map(lectureCard).join("") || '<p class="empty-state">No lectures match that search. Try another topic.</p>'}</section>`;
 }
@@ -98,17 +99,33 @@ async function openLecture(id) {
   const lecture = await api(`/api/lectures/${encodeURIComponent(id)}`);
   state.lecture = lecture;
   setView("study");
+  const guide = lecture.study_guide;
+  const sourceTag = (source) => `<span class="source-tag">SOURCE · ${escapeHtml(source)}</span>`;
   appRoot.innerHTML = `
     <button class="text-button" data-view="lectures">← Back to lecture library</button>
-    <div style="margin-top:20px"><span class="eyebrow">${escapeHtml(lecture.category)} &nbsp;·&nbsp; ${escapeHtml(lecture.week)}</span><h1>${escapeHtml(lecture.title)}</h1><p class="page-intro">${escapeHtml(lecture.summary)}</p></div>
-    <div class="lecture-layout">
-      <div>
-        <article class="content-card"><h2>In a nutshell</h2><p>${escapeHtml(lecture.explanation)}</p></article>
-        <article class="content-card" style="margin-top:13px"><h3>Key takeaways</h3><ul class="takeaway-list">${lecture.takeaways.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></article>
-        <div class="page-actions"><button class="primary-btn" data-action="start-lecture-quiz" data-id="${escapeHtml(lecture.id)}">Quiz yourself&nbsp; →</button><button class="secondary-btn" data-view="glossary">Open glossary</button></div>
+    <div class="module-heading"><span class="eyebrow">${escapeHtml(guide.module)} &nbsp;·&nbsp; ${escapeHtml(guide.week)} &nbsp;·&nbsp; ${escapeHtml(lecture.category)}</span><h1>${escapeHtml(lecture.title)}</h1><p class="page-intro">${escapeHtml(lecture.summary)}</p></div>
+    <article class="content-card summary-card"><div class="section-title-row"><h2>60-second summary</h2><span class="reading-time">QUICK REVIEW</span></div><p>${escapeHtml(guide.summary_60s)}</p>${sourceTag(guide.summary_source)}</article>
+    <div class="guide-layout">
+      <div class="guide-main">
+        <section class="guide-section"><div class="section-heading"><h2>Full notes</h2><span class="week-tag">${guide.notes.length} sections</span></div>
+          ${guide.notes.map((note) => `<article class="content-card guide-note"><h3>${escapeHtml(note.title)}</h3><p>${escapeHtml(note.body)}</p>${sourceTag(note.source)}</article>`).join("")}
+        </section>
+        <section class="memory-box"><div class="section-title-row"><h2>Must memorize</h2><span class="memory-icon" aria-hidden="true">!</span></div><ul class="memory-list">${guide.must_memorize.map((item) => `<li><span>${escapeHtml(item.text)}</span>${sourceTag(item.source)}</li>`).join("")}</ul></section>
+        <section class="guide-section"><div class="section-heading"><h2>Worked examples</h2><span class="week-tag">Follow the working</span></div>
+          ${guide.worked_examples.map((example) => `<article class="content-card example-card"><h3>${escapeHtml(example.title)}</h3><p class="example-problem">${escapeHtml(example.problem)}</p><ol class="step-list">${example.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol><p class="example-answer"><strong>Answer:</strong> ${escapeHtml(example.answer)}</p>${sourceTag(example.source)}</article>`).join("")}
+        </section>
+        <section class="guide-section"><div class="section-heading"><h2>Confusing pairs</h2><span class="week-tag">Know the difference</span></div>
+          <div class="table-scroll"><table class="comparison-table"><thead><tr><th>Concept</th><th>Do not confuse with</th><th>Difference</th><th>Source</th></tr></thead><tbody>${guide.confusing_pairs.map((pair) => `<tr><th scope="row">${escapeHtml(pair.first)}</th><td>${escapeHtml(pair.second)}</td><td>${escapeHtml(pair.difference)}</td><td>${sourceTag(pair.source)}</td></tr>`).join("")}</tbody></table></div>
+        </section>
+        <section class="guide-section"><div class="section-heading"><h2>Exam traps</h2></div><div class="content-card"><ul class="trap-list">${guide.exam_traps.map((item) => `<li><span>${escapeHtml(item.text)}</span>${sourceTag(item.source)}</li>`).join("")}</ul></div></section>
+        <section class="guide-section"><div class="section-heading"><h2>Explain it yourself</h2><span class="week-tag">Try first, then reveal</span></div>
+          ${guide.explain_prompts.map((item, index) => `<article class="content-card explain-card"><h3>Prompt ${index + 1}</h3><p>${escapeHtml(item.prompt)}</p><details><summary data-action="reveal-answer" data-id="${escapeHtml(lecture.id)}" data-index="${index}">Show model answer</summary><p class="model-answer"></p></details>${sourceTag(item.source)}</article>`).join("")}
+        </section>
       </div>
-      <aside class="content-card"><h3>Key concepts</h3><div class="concept-list">${lecture.concepts.map((item) => `<div class="concept-item"><strong>${escapeHtml(item.term)}</strong><span>${escapeHtml(item.definition)}</span></div>`).join("")}</div></aside>
-    </div>`;
+      <aside class="guide-sidebar"><article class="content-card"><h3>Key concepts</h3><div class="concept-list">${lecture.concepts.map((item) => `<div class="concept-item"><strong>${escapeHtml(item.term)}</strong><span>${escapeHtml(item.definition)}</span></div>`).join("")}</div>${sourceTag(guide.concepts_source)}</article>
+      <article class="source-note"><strong>Lecture source</strong><span>${escapeHtml(guide.module)} · ${escapeHtml(guide.week)}</span><p>Slide references identify the lecture material used for each section.</p></article></aside>
+    </div>
+    <div class="page-actions"><button class="primary-btn" data-action="start-lecture-quiz" data-id="${escapeHtml(lecture.id)}">Quiz yourself&nbsp; →</button><button class="secondary-btn" data-view="glossary">Open glossary</button></div>`;
 }
 
 function renderQuestions(questions, result = null) {
@@ -214,6 +231,15 @@ document.addEventListener("click", async (event) => {
     }
     if (!action) return;
     if (action.dataset.action === "home") { setView("home"); renderHome(); }
+    if (action.dataset.action === "reveal-answer") {
+      const details = action.closest("details");
+      if (details.dataset.loaded !== "true") {
+        const answer = await api(`/api/lectures/${encodeURIComponent(action.dataset.id)}/explanations/${action.dataset.index}`);
+        details.querySelector(".model-answer").textContent = answer.model_answer;
+        details.dataset.loaded = "true";
+      }
+      return;
+    }
     if (action.dataset.action === "open-lecture") await openLecture(action.dataset.id);
     if (action.dataset.action === "start-lecture-quiz") await startQuiz(action.dataset.id, "lecture");
     if (action.dataset.action === "start-quiz") {

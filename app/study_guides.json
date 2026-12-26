@@ -1,0 +1,667 @@
+[
+  {
+    "lecture_id": "foundations",
+    "module": "M1",
+    "week": "Week 1",
+    "summary_source": "M1 - Week 1 - slides 3-15",
+    "concepts_source": "M1 - Week 1 - slides 3, 5, 14",
+    "summary_60s": "IT management connects people, technology, processes, and business needs so IT resources and services contribute to organizational goals. A manager plans, organizes, prioritizes, coordinates, controls, manages risk, and improves the work. Choose a response by first understanding the problem, users, business priorities, risks, and available resources. Strategic decisions set direction, tactical decisions turn direction into plans, and operational decisions deliver today's work. Technology is a means; business value is the outcome.",
+    "notes": [
+      {
+        "title": "The management problem is larger than the technology",
+        "source": "M1 - Week 1 - slides 2-4",
+        "body": "The 100-employee opening case combines scattered support requests, inaccessible files, duplicate tools, slow internet, a late project, and a request for a new service. These are connected management problems: unclear ownership and processes can make technical work unreliable. IT management is the planning, organizing, coordination, control, and improvement of IT resources and services so they support organizational goals. Organized work can improve project delivery, budget use, user support, alignment, and risk management."
+      },
+      {
+        "title": "Four areas work together to create value",
+        "source": "M1 - Week 1 - slides 5-6",
+        "body": "People include employees, specialists, managers, users, and partners. Technology includes hardware, software, networks, cloud platforms, and databases. Processes are agreed ways to plan, support users, and handle incidents. Business needs and resources include goals, budget, time, priorities, rules, and expected value. The value equation links all four: technology is not value by itself. Value can mean working faster, improving service, reducing cost, or reducing risk."
+      },
+      {
+        "title": "What managers do and at what level",
+        "source": "M1 - Week 1 - slides 7-9",
+        "body": "The lecture lists seven connected responsibilities: plan what is needed and why; organize who will do it; prioritize what comes first; coordinate teams; control progress against time and budget; manage risk; and improve how IT works. Strategic decisions set long-term direction, such as whether moving systems to cloud is worth evaluating. Tactical decisions make the plan, budget, and team arrangement. Operational decisions carry out daily migration, testing, and monitoring. A specialist asks how to build or configure a solution; a manager asks why it is needed, which option fits goals and constraints, who owns it, and how to reduce recurring problems."
+      },
+      {
+        "title": "Diagnose before choosing a tool",
+        "source": "M1 - Week 1 - slides 10-12",
+        "body": "In the 50-employee case, the small IT team faces mismatched software, important files on personal computers, no clear backup policy, requests sent in chat, slow old hardware, limited budget, and pressure to launch a service. Buying computers, hiring developers, moving everything to cloud, or purchasing project software before diagnosis assumes the cause. The recommended first action is to understand current problems, business priorities, users, risks, and resources. The lecture's sequence is to meet stakeholders, list services and problems, identify urgent risks, clarify responsibilities, prioritize by business impact, then make and communicate a short plan."
+      },
+      {
+        "title": "Vocabulary for making management decisions",
+        "source": "M1 - Week 1 - slides 13-15",
+        "body": "A business goal is an organizational result. A resource is people, time, money, technology, or information used for work. A priority is work that should receive attention before less important work. A stakeholder is a person or group affected by or interested in a decision. A risk is a possible event that can affect objectives. An IT service helps users achieve an outcome. Business value is the useful result, such as better service, less time, lower cost, or reduced risk. A long-term technology choice is not automatically a good first action; fit depends on needs, constraints, risk, and value."
+      }
+    ],
+    "must_memorize": [
+      {"text": "IT management = planning, organizing, coordination, control, and improvement of IT resources and services to support organizational goals.", "source": "M1 - Week 1 - slide 3"},
+      {"text": "Four areas: People; Technology; Processes; Business Needs & Resources.", "source": "M1 - Week 1 - slide 5"},
+      {"text": "Responsibilities: Plan, Organize, Prioritize, Coordinate, Control, Manage Risk, Improve.", "source": "M1 - Week 1 - slide 7"},
+      {"text": "Strategic = long-term direction; Tactical = medium-term plans and coordination; Operational = daily delivery.", "source": "M1 - Week 1 - slide 8"},
+      {"text": "Golden rule: understand the problem and business need before buying or selecting a tool.", "source": "M1 - Week 1 - slides 10-12"}
+    ],
+    "worked_examples": [
+      {
+        "title": "Choose the first action in the 50-employee company",
+        "source": "M1 - Week 1 - slides 10-12",
+        "problem": "A company has duplicate software, local files with no clear backup policy, scattered support requests, old computers, a small IT team, and a new-service request. What should the incoming IT manager do first?",
+        "steps": [
+          "Separate observed symptoms from proposed solutions: slow computers do not prove that replacing every computer is the highest-value first move.",
+          "Meet stakeholders and determine which business services and users are most affected.",
+          "Inventory services, systems, current problems, risks, resources, and ownership.",
+          "Prioritize by business impact and communicate a short plan before purchasing."
+        ],
+        "answer": "Diagnose current problems, business priorities, users, risks, and resources first. The lecture does not specify a purchase list or budget allocation; those require the diagnosis."
+      }
+    ],
+    "confusing_pairs": [
+      {"first": "IT specialist", "second": "IT manager", "difference": "A specialist focuses on technical implementation and resolution; a manager connects the work to goals, priorities, ownership, risk, cost, and timing.", "source": "M1 - Week 1 - slide 9"},
+      {"first": "Strategic decision", "second": "Tactical decision", "difference": "Strategy chooses long-term direction; tactics turn that direction into a plan, budget, and team arrangement.", "source": "M1 - Week 1 - slide 8"},
+      {"first": "Technology output", "second": "Business value", "difference": "A server or application is an output; the value is the useful result it enables, such as reliable access or less manual work.", "source": "M1 - Week 1 - slide 6"}
+    ],
+    "exam_traps": [
+      {"text": "Do not jump from a symptom to buying a tool. Diagnose causes, users, impact, risk, and constraints first.", "source": "M1 - Week 1 - slides 10-12"},
+      {"text": "Do not label every technology choice strategic: moving files today is operational; making the migration plan is tactical.", "source": "M1 - Week 1 - slide 8"}
+    ],
+    "explain_prompts": [
+      {"prompt": "Explain why managing IT means managing more than computers.", "model_answer": "IT management connects people, technology, processes, and business needs. If one is ignored, the organization can have reliable hardware but poor support, unclear ownership, wasted spending, or technology that does not advance its goals.", "source": "M1 - Week 1 - slides 3-6"},
+      {"prompt": "A leader asks you to move everything to cloud immediately. How would you respond as an IT manager?", "model_answer": "First clarify the business result, affected users and services, current problems, cost and skill constraints, risks, and available resources. Then compare options and propose a prioritized plan; cloud is a possible solution, not a diagnosis.", "source": "M1 - Week 1 - slides 8-12"}
+    ]
+  },
+  {
+    "lecture_id": "accountability",
+    "module": "M2",
+    "week": "Week 2",
+    "summary_source": "M2 - Week 2 - slides 2-14",
+    "concepts_source": "M2 - Week 2 - slides 5, 7, 11",
+    "summary_60s": "An IT organization makes ownership, decision-making, and communication visible. CIOs connect IT strategy and investment to business priorities; CTOs guide technology direction and architecture. IT managers coordinate people, services, resources, problems, and priorities. Project managers guide scope, schedule, stakeholders, risk, and delivery; team leads coordinate daily technical execution. Centralized, decentralized, and hybrid designs trade consistency and control against local speed. RACI clarifies task roles; normally one person is Accountable for each activity.",
+    "notes": [
+      {
+        "title": "Structure is a management control",
+        "source": "M2 - Week 2 - slides 2-4",
+        "body": "The outage scenario shows a technical problem made worse by unclear ownership: teams speculate about whether a server or application is responsible while nobody clearly owns resolution. A useful organization defines who performs work, who makes the decision, and how information escalates. The lecture's sample hierarchy runs from business leadership, through CIO/CTO and IT management, to project/team leads and technical or support teams. Real organizations may combine these roles or distribute them across many people; clarity matters more than copying a particular chart."
+      },
+      {
+        "title": "Leadership and execution roles",
+        "source": "M2 - Week 2 - slides 5-8",
+        "body": "The CIO commonly focuses on IT strategy, governance, investment, and major priorities: how IT should support the business and where to invest. The CTO commonly focuses on technology direction, architecture, and technical capability. The IT manager coordinates people, operational problems, services, priorities, and resources. The project manager coordinates scope, schedule, stakeholders, risks, and delivery; the team lead distributes tasks, coordinates daily work, reviews code quality, and mentors. Developers build software; QA tests and records defects; system administrators operate infrastructure; support handles user incidents and requests; security specialists protect systems; data specialists work with data; business analysts translate business needs into requirements."
+      },
+      {
+        "title": "Choose a structure for the context",
+        "source": "M2 - Week 2 - slides 9-10",
+        "body": "Centralized IT groups most people and decisions together. It can provide shared standards, easier control, and consistent security, but may respond more slowly to local needs. Decentralized IT places people and decision power in business units. It can make local decisions faster and support specialized needs, but can duplicate tools and costs and create inconsistent standards. A hybrid design keeps shared capabilities such as security or infrastructure central while locating selected work near business units. The lecture says structure depends on size and scale, risk tolerance, required speed, cost constraints, and business model; there is no universally best structure."
+      },
+      {
+        "title": "Make responsibilities explicit with RACI",
+        "source": "M2 - Week 2 - slides 11-14",
+        "body": "Responsible performs the work. Accountable owns the final result and decision. Consulted provides advice before a decision. Informed needs an update. The lecture's golden rule is to make the Accountable owner clear; multiple final owners create ambiguity. There can be several Responsible contributors, while the activity should normally have one Accountable owner. For onboarding, assign responsibility for preparing a laptop, creating an account, granting access, explaining security rules, and adding project tools; more than one assignment can be reasonable if decision authority and work are explicit."
+      }
+    ],
+    "must_memorize": [
+      {"text": "CIO: business-facing IT strategy, governance, investment, and priorities. CTO: technology direction, architecture, and technical capability.", "source": "M2 - Week 2 - slide 5"},
+      {"text": "Project manager: scope, schedule, stakeholders, risks, delivery. Team lead: task distribution, daily coordination, code quality, mentoring.", "source": "M2 - Week 2 - slide 7"},
+      {"text": "RACI = Responsible performs; Accountable owns the result; Consulted advises; Informed receives updates. Normally one A per activity.", "source": "M2 - Week 2 - slide 11"},
+      {"text": "Centralized, decentralized, and hybrid designs are choices; compare scale, risk tolerance, speed, cost, and business model.", "source": "M2 - Week 2 - slides 9-10"}
+    ],
+    "worked_examples": [
+      {
+        "title": "Assign RACI for a company website deployment",
+        "source": "M2 - Week 2 - slide 12",
+        "problem": "For one activity, deploying a new company website, assign the roles shown in the lecture without leaving the outcome owner ambiguous.",
+        "steps": [
+          "Name the activity precisely: deploy the new company website.",
+          "Assign the developer as Responsible for the technical deployment work.",
+          "Assign the IT manager as Accountable for the overall result.",
+          "Consult the security specialist and marketing manager for risk review and requirements; inform the CEO about the outcome."
+        ],
+        "answer": "Developer = R; IT Manager = A; Security Specialist = C; Marketing Manager = C; CEO = I. This is the slide's example; other activities may need a different mapping."
+      }
+    ],
+    "confusing_pairs": [
+      {"first": "CIO", "second": "CTO", "difference": "CIO centers business-aligned IT strategy and investment; CTO centers technology direction and architecture. Their duties can overlap.", "source": "M2 - Week 2 - slide 5"},
+      {"first": "Project manager", "second": "Team lead", "difference": "The project manager manages delivery constraints and stakeholders; the team lead manages daily technical execution and team quality.", "source": "M2 - Week 2 - slide 7"},
+      {"first": "Responsible", "second": "Accountable", "difference": "Responsible does the task; Accountable owns its final outcome. A person may hold both, but the roles are distinct.", "source": "M2 - Week 2 - slide 11"}
+    ],
+    "exam_traps": [
+      {"text": "Do not infer accountability from a job title; define it for each activity.", "source": "M2 - Week 2 - slides 11-13"},
+      {"text": "Do not claim centralized or decentralized is always best. Explain the fit and trade-offs for the organization.", "source": "M2 - Week 2 - slides 9-10"}
+    ],
+    "explain_prompts": [
+      {"prompt": "Why can an outage remain unresolved even when every technical team is competent?", "model_answer": "Teams may not know who owns the decision, what each team is responsible for, or where to escalate. Clear roles and communication paths prevent duplicate work and make final ownership visible.", "source": "M2 - Week 2 - slides 2-3"},
+      {"prompt": "When could a hybrid IT structure be reasonable?", "model_answer": "When the organization needs common central capabilities such as security or shared infrastructure, but business units also need local speed or specialized support. The choice should reflect scale, risk tolerance, cost, and business model.", "source": "M2 - Week 2 - slides 9-10"}
+    ]
+  },
+  {
+    "lecture_id": "strategy-governance",
+    "module": "M3",
+    "week": "Week 3",
+    "summary_source": "M3 - Week 3 - slides 6-16",
+    "concepts_source": "M3 - Week 3 - slides 6, 13-16",
+    "summary_60s": "Strategy connects business goals to IT goals, initiatives, priorities, and resources. IT value is the business result enabled, not the equipment purchased. Prioritize using strategic fit, urgency, risk reduction, cost/effort, and feasibility; a value/effort map helps compare options but does not replace judgment. Governance defines who decides, approves, monitors, and is accountable. In short: strategy is what and why; governance is who and how.",
+    "notes": [
+      {
+        "title": "Cascade the goal into measurable work",
+        "source": "M3 - Week 3 - slides 5-10",
+        "body": "A business goal states what the organization wants to achieve. An IT goal states what IT must improve to support it. An initiative or project is the concrete action. For example, improving student experience can lead to improving digital access and then upgrading campus Wi-Fi. Alignment means the IT goal directly supports the business goal. A good cascade continues to an observable result, such as reducing average processing time. A new server is not value by itself; faster, more reliable service, improved quality, reduced manual work, lower cost, or reduced risk may be value."
+      },
+      {
+        "title": "Prioritize a limited portfolio",
+        "source": "M3 - Week 3 - slides 11-12, 17-19",
+        "body": "Compare how strongly an initiative supports important goals, how urgent it is, the consequence of delay, the risk it reduces, the money and effort required, and whether the organization can deliver it. The value/effort map distinguishes quick wins (high value, low effort), strategic projects (high value, high effort), optional improvements (low value, low effort), and usually low-priority work (low value, high effort). In the Smart University case, initiatives compete for a $70,000 budget. A score or map supports discussion; assumptions and trade-offs still need to be justified."
+      },
+      {
+        "title": "Govern decisions and make rights clear",
+        "source": "M3 - Week 3 - slides 13-16",
+        "body": "Governance directs, controls, and makes IT decisions accountable. It clarifies who may decide, how priorities are approved, how results and risks are monitored, and who owns outcomes. Decision rights should be clear before a problem occurs: a technical lead may own a technical choice, while a budget decision can belong to a manager, finance, or executive, and significant risk acceptance may require senior management. Governance sets the decision structure; RACI clarifies roles within an activity. Governance does not mean every decision goes to one person."
+      },
+      {
+        "title": "Smart University budget case",
+        "source": "M3 - Week 3 - slides 17-20",
+        "body": "The lecture supplies a $70,000 limit and six choices: Wi-Fi $25,000, AI chatbot $15,000, cybersecurity $30,000, LMS $25,000, computer lab $35,000, and online documents $20,000. The stated business goals include student satisfaction, lower administrative workload, better cybersecurity, and online learning. First check whether a proposed set fits the budget; then explain which goals it supports, what is delayed, what risks remain, and who should approve the portfolio. The slide notes there is no single correct portfolio if assumptions and trade-offs are justified."
+      }
+    ],
+    "must_memorize": [
+      {"text": "Business goal -> IT goal -> IT initiative -> measurable result.", "source": "M3 - Week 3 - slides 6, 9"},
+      {"text": "Strategy answers WHAT and WHY; governance answers WHO and HOW.", "source": "M3 - Week 3 - slide 14"},
+      {"text": "Prioritization criteria: strategic fit, urgency/consequence of delay, risk reduction, cost/effort, and feasibility.", "source": "M3 - Week 3 - slide 11"},
+      {"text": "Value/effort: high value + low effort = quick win; high + high = strategic project; low + low = optional; low + high = usually low priority.", "source": "M3 - Week 3 - slide 12"}
+    ],
+    "worked_examples": [
+      {
+        "title": "Check a Smart University portfolio against the budget",
+        "source": "M3 - Week 3 - slide 17; example calculations use the slide's prices",
+        "problem": "The $70,000 budget is limited to these named options. Compare three candidate portfolios: cybersecurity + LMS + AI chatbot; cybersecurity + LMS + online documents; cybersecurity + Wi-Fi + online documents.",
+        "steps": [
+          "Cybersecurity + LMS + chatbot = $30,000 + $25,000 + $15,000 = $70,000.",
+          "Cybersecurity + LMS + online documents = $30,000 + $25,000 + $20,000 = $75,000.",
+          "Cybersecurity + Wi-Fi + online documents = $30,000 + $25,000 + $20,000 = $75,000.",
+          "Compare the affordable set with business goals and state which needs remain unfunded or delayed."
+        ],
+        "answer": "Only the cybersecurity + LMS + chatbot set fits these three candidates at exactly $70,000. Budget fit alone does not prove it is the best portfolio; strategic fit, urgency, risk, feasibility, and trade-offs still need to be explained."
+      }
+    ],
+    "confusing_pairs": [
+      {"first": "Business goal", "second": "IT initiative", "difference": "The goal is the desired organizational result; the initiative is the concrete work IT undertakes to contribute to it.", "source": "M3 - Week 3 - slide 6"},
+      {"first": "IT strategy", "second": "IT governance", "difference": "Strategy sets direction and priorities; governance assigns decision authority, approval, oversight, and accountability.", "source": "M3 - Week 3 - slide 14"},
+      {"first": "IT output", "second": "IT value", "difference": "An infrastructure purchase is an output; value is the useful service or business result enabled by it.", "source": "M3 - Week 3 - slide 10"}
+    ],
+    "exam_traps": [
+      {"text": "Do not call a project valuable only because it is modern or technically impressive; state its business outcome.", "source": "M3 - Week 3 - slide 10"},
+      {"text": "Do not treat a priority map or score as an automatic decision. State assumptions, approval rights, and the risk of delay.", "source": "M3 - Week 3 - slides 12, 18-19"}
+    ],
+    "explain_prompts": [
+      {"prompt": "Explain how a business goal becomes an IT initiative and a measurable result.", "model_answer": "Start with what the organization wants, define what IT must improve to support it, select a concrete initiative, then choose a measure that shows whether the intended outcome changed.", "source": "M3 - Week 3 - slides 6, 9"},
+      {"prompt": "A security upgrade is important but expensive. What should a management recommendation include?", "model_answer": "Explain its alignment to business goals, urgency and risk reduction, cost and effort, delivery feasibility, the opportunity cost of funding it, decision owner, and how results and residual risk will be monitored.", "source": "M3 - Week 3 - slides 11, 13-19"}
+    ]
+  },
+  {
+    "lecture_id": "infrastructure",
+    "module": "M4",
+    "week": "Week 4",
+    "summary_source": "M4 - Week 4 - slides 5-20",
+    "concepts_source": "M4 - Week 4 - slides 7-16",
+    "summary_60s": "Infrastructure is the foundation that lets digital services run. Its stack includes user devices, platforms/software, network, storage, and compute, with security, monitoring, and backup across the stack. On-premises, cloud, and hybrid designs trade control, responsibility, flexibility, cost, and complexity. Compare availability, cost, scalability, and security; count ongoing cost, not just purchase price. Redundancy supports availability; backup protects recoverable data. Cloud does not eliminate an organization's security duties.",
+    "notes": [
+      {
+        "title": "Understand the service's infrastructure stack",
+        "source": "M4 - Week 4 - slides 5-7",
+        "body": "A user sees an application, but it depends on user devices, platforms and software such as operating systems and databases, networks such as Wi-Fi and switches, storage for files and databases, and compute such as servers or virtual machines. Security, monitoring, and backup support the layers. Managers must consider availability, security, manageability, and both technical and business costs. A failure in a lower layer can affect the visible service."
+      },
+      {
+        "title": "Compare deployment models, not slogans",
+        "source": "M4 - Week 4 - slides 8-11",
+        "body": "On-premises systems are operated by the organization: they offer direct control but require hardware investment, internal maintenance, and purchasing and installing capacity to scale. Cloud resources are delivered remotely and can be provisioned flexibly, often with subscription or usage-based charges; the provider operates underlying physical infrastructure, but the customer still manages access, security configuration, and cost. Hybrid combines local and cloud systems for mixed requirements, but integration and management become more complex. No model is automatically best."
+      },
+      {
+        "title": "Availability, total cost, and changing demand",
+        "source": "M4 - Week 4 - slides 12-15",
+        "body": "Evaluate availability (can users access the service when needed?), cost (startup and operations), scalability (can capacity grow or shrink?), and security (how are systems and data protected?). A single point of failure can interrupt a service; redundancy reduces dependence on one component and can support high availability. Backup is important for data recovery, but it is not the same as keeping a service available during an outage. Total cost includes setup plus ongoing operations, licenses, staff, support, electricity, maintenance, and backup. On-premises capacity can be hardware-bound; cloud elasticity can adjust more quickly, but over- or under-provisioning still has a cost."
+      },
+      {
+        "title": "Assign cloud security responsibilities",
+        "source": "M4 - Week 4 - slide 16",
+        "body": "The provider manages physical data centers, networks, and platform protection. The organization manages identity, access, configuration, and protection of its data. A secure underlying platform can still be exposed by weak passwords or incorrect permissions. Evaluate actual responsibilities and controls instead of assuming that moving to cloud transfers all security risk."
+      },
+      {
+        "title": "Use a weighted decision matrix carefully",
+        "source": "M4 - Week 4 - slides 17-20",
+        "body": "For the university online-learning case, compare options against availability, cost, scalability, and security. The lecture weights are 30%, 25%, 25%, and 20%. Score each option from 1 (weak fit) to 5 (strong fit), multiply each score by its weight, and add the weighted values. A matrix makes assumptions visible; it does not replace explanation. Defend advantages, identify a trade-off, and connect the recommendation to peak-period service needs, cost, growth, and security."
+      }
+    ],
+    "must_memorize": [
+      {"text": "Stack: user devices; platforms/software; network; storage; compute. Security, monitoring, and backup are cross-cutting concerns.", "source": "M4 - Week 4 - slide 7"},
+      {"text": "Evaluation criteria and weights: Availability 30%, Cost 25%, Scalability 25%, Security 20%.", "source": "M4 - Week 4 - slide 18"},
+      {"text": "Weighted total = sum of (criterion score x criterion weight); each score is 1-5 and the weights sum to 100%.", "source": "M4 - Week 4 - slide 18"},
+      {"text": "Backup supports data recovery; redundancy reduces single points of failure and supports availability. They are not interchangeable.", "source": "M4 - Week 4 - slide 13"},
+      {"text": "Cloud provider: physical data center, network, platform protection. Organization: identity, access, configuration, data protection.", "source": "M4 - Week 4 - slide 16"}
+    ],
+    "worked_examples": [
+      {
+        "title": "Calculate weighted infrastructure scores",
+        "source": "M4 - Week 4 - slide 18; example ratings are supplied study assumptions",
+        "problem": "Using weights Availability 0.30, Cost 0.25, Scalability 0.25, Security 0.20, score on-premises (3,2,2,5), cloud (4,4,5,3), and hybrid (4,3,4,4).",
+        "steps": [
+          "On-premises: 3(0.30) + 2(0.25) + 2(0.25) + 5(0.20) = 0.90 + 0.50 + 0.50 + 1.00 = 2.90.",
+          "Cloud: 4(0.30) + 4(0.25) + 5(0.25) + 3(0.20) = 1.20 + 1.00 + 1.25 + 0.60 = 4.05.",
+          "Hybrid: 4(0.30) + 3(0.25) + 4(0.25) + 4(0.20) = 1.20 + 0.75 + 1.00 + 0.80 = 3.75.",
+          "State that ratings are assumptions, then explain the best fit and its trade-offs for the case."
+        ],
+        "answer": "Cloud scores 4.05, hybrid 3.75, and on-premises 2.90 for these supplied ratings. The score does not prove cloud is universally best; changing ratings or requirements can change the recommendation."
+      }
+    ],
+    "confusing_pairs": [
+      {"first": "Redundancy", "second": "Backup", "difference": "Redundancy reduces single points of failure to keep service usable; backup provides a copy for data recovery.", "source": "M4 - Week 4 - slide 13"},
+      {"first": "Initial price", "second": "Total cost over time", "difference": "Initial price is the purchase or setup cost; total cost also counts ongoing operations, licensing, staff, support, power, maintenance, and backup.", "source": "M4 - Week 4 - slide 14"},
+      {"first": "Cloud provider responsibility", "second": "Organization responsibility", "difference": "The provider protects underlying physical infrastructure and platform; the organization remains responsible for identity, access, configuration, and data.", "source": "M4 - Week 4 - slide 16"}
+    ],
+    "exam_traps": [
+      {"text": "Do not conclude that a backup makes a service highly available; recovery copies and live redundancy address different needs.", "source": "M4 - Week 4 - slide 13"},
+      {"text": "Do not present a weighted score without the weights, ratings, assumptions, and a named trade-off.", "source": "M4 - Week 4 - slides 18-19"}
+    ],
+    "explain_prompts": [
+      {"prompt": "A university has sharp online-learning traffic spikes during exams. What should its infrastructure comparison include?", "model_answer": "Compare the options on availability, cost, scalability, and security; include peak demand, capacity limits, elasticity, ongoing TCO, operational skills, integration, and who owns each security control. Recommend an option with explicit trade-offs.", "source": "M4 - Week 4 - slides 12-19"},
+      {"prompt": "Why is cloud not automatically secure?", "model_answer": "The provider protects the underlying facilities and platform, but the organization still configures identity, access, and data protection. Misconfigured permissions or weak accounts can expose a system on a secure platform.", "source": "M4 - Week 4 - slide 16"}
+    ]
+  },
+  {
+    "lecture_id": "project-management",
+    "module": "M5",
+    "week": "Week 5",
+    "summary_source": "M5 - Week 5 - slides 3-15",
+    "concepts_source": "M5 - Week 5 - slides 3-6, 10-12",
+    "summary_60s": "A project is temporary work that creates a unique result; operations are ongoing and repeatable. Start with a clear goal, scope boundaries, stakeholders, deliverables, timeline, constraints, and risks. Scope, time, cost, and quality interact: changing one can affect the others. Choose predictive planning for stable, known requirements and adaptive delivery when requirements are uncertain and feedback is frequent. A charter aligns assumptions, a WBS breaks outcomes into manageable work, and a task board makes small owned tasks visible.",
+    "notes": [
+      {
+        "title": "Define the project before assigning work",
+        "source": "M5 - Week 5 - slides 1-5",
+        "body": "A project is temporary work with a defined start and end that produces a unique result; operations are ongoing, repeatable work that keeps a service running. A goal states the specific business or IT result. Scope defines what is included and excluded. Stakeholders are affected by or able to influence the project; a sponsor supports or authorizes it. Deliverables are concrete produced results, such as a code file, user guide, or test report. These definitions prevent a team from treating activity as success without agreeing on the outcome."
+      },
+      {
+        "title": "Manage constraints and risk",
+        "source": "M5 - Week 5 - slides 6-7",
+        "body": "Scope, time, cost, and quality constrain one another. If one changes, the plan may need a change elsewhere; do not promise a larger scope, earlier date, and unchanged cost/quality without explaining the trade-off. A project risk is an uncertain event that may threaten objectives. Describe the event, assess likelihood and impact, and decide a response. The SDU mobile-app case asks teams to state the goal, boundaries, stakeholders, deliverables, time/cost limits, and major risks; classroom examples require stated assumptions rather than invented facts."
+      },
+      {
+        "title": "Select predictive or adaptive delivery",
+        "source": "M5 - Week 5 - slides 8-9",
+        "body": "Predictive delivery defines requirements and plans early, then moves through stages such as design, build, and test. It fits more stable and known requirements, but late changes can be difficult or costly. Adaptive delivery builds smaller parts, learns from feedback, and adjusts; it fits changing or unclear requirements and frequent feedback. Neither is always better. The choice depends on project context, requirements, uncertainty, planning needs, and how change and feedback are expected to work."
+      },
+      {
+        "title": "Turn a charter into executable work",
+        "source": "M5 - Week 5 - slides 10-15",
+        "body": "The lecture's mini-charter includes project name, business goal, in/out of scope, key stakeholders, deliverables, timeline/deadline, major risks, and project owner. A work breakdown structure (WBS) decomposes a large goal into bite-sized, manageable, assignable work. A task board makes work visible across To Do, In Progress, and Done. Every task should be clear, small enough to manage, and assigned to an owner. The project chain connects goal, stakeholders, charter, constraints and risks, approach, WBS, and task board."
+      }
+    ],
+    "must_memorize": [
+      {"text": "Project = temporary work, unique result, defined start/end. Operations = ongoing, repetitive work that keeps services running.", "source": "M5 - Week 5 - slide 3"},
+      {"text": "Charter: name, business goal, in/out scope, stakeholders, deliverables, timeline, major risks, owner.", "source": "M5 - Week 5 - slide 10"},
+      {"text": "Project constraints: scope, time, cost, quality; changing one can affect the others.", "source": "M5 - Week 5 - slide 6"},
+      {"text": "Risk chain: event -> likelihood -> impact -> response.", "source": "M5 - Week 5 - slide 6"},
+      {"text": "WBS decomposes project outcomes into manageable, assignable work; task-board items must be clear, small, and owned.", "source": "M5 - Week 5 - slides 11-12"}
+    ],
+    "worked_examples": [
+      {
+        "title": "Shape the SDU appointment-system project",
+        "source": "M5 - Week 5 - slides 10, 13-14",
+        "problem": "The case asks for a new online appointment system because students need a clearer way to book student-service appointments. Build a defensible starting plan without inventing a deadline or budget.",
+        "steps": [
+          "Write the goal as a student-facing outcome: provide an online way to request and manage appointments.",
+          "Name scope inclusions and exclusions before accepting extra features.",
+          "List affected groups such as students, service staff, the sponsor, IT, security, and support.",
+          "Name verifiable deliverables and major risks; mark schedule and budget as decisions to be confirmed if the case gives no values.",
+          "Break deliverables into small WBS items, then assign each board task an owner."
+        ],
+        "answer": "A useful plan makes goal, boundaries, stakeholders, deliverables, risks, owner, and unknown constraints explicit. The case supplies no numeric budget or delivery date, so do not make one up."
+      }
+    ],
+    "confusing_pairs": [
+      {"first": "Project", "second": "Operations", "difference": "A project is temporary and creates a unique result; operations repeatedly deliver or support an ongoing service.", "source": "M5 - Week 5 - slide 3"},
+      {"first": "Goal", "second": "Deliverable", "difference": "The goal is the result to achieve; a deliverable is a concrete output produced by the work.", "source": "M5 - Week 5 - slides 4-5"},
+      {"first": "Predictive", "second": "Adaptive", "difference": "Predictive plans more upfront for stable requirements; adaptive uses smaller delivery cycles and ongoing feedback when requirements change or are unclear.", "source": "M5 - Week 5 - slides 8-9"}
+    ],
+    "exam_traps": [
+      {"text": "Do not describe a list of activities as the project goal; state the result and how scope bounds the work.", "source": "M5 - Week 5 - slides 4, 10"},
+      {"text": "Do not assume change has no cost. Explain the effect on scope, time, cost, or quality.", "source": "M5 - Week 5 - slide 6"}
+    ],
+    "explain_prompts": [
+      {"prompt": "A client adds a major feature but will not move the launch date or budget. How should the project manager respond?", "model_answer": "Clarify the requested scope change and its impact on schedule, cost, and quality; present options and trade-offs to the decision owner, update the agreed scope and plan if approved, and communicate the change.", "source": "M5 - Week 5 - slides 6, 9-10"},
+      {"prompt": "What makes a task-board item ready for execution?", "model_answer": "It describes a clear, manageable piece of work, is small enough to track, and has an explicit owner and visible status.", "source": "M5 - Week 5 - slides 11-12"}
+    ]
+  },
+  {
+    "lecture_id": "agile",
+    "module": "M6",
+    "week": "Week 6",
+    "summary_source": "M6 - Week 6 - slides 3-14",
+    "concepts_source": "M6 - Week 6 - slides 4-11",
+    "summary_60s": "Agile works in small useful increments, seeks feedback early, and adapts priorities. Scrum is an iterative framework with a Product Owner, Scrum Master, and Developers; its Product Backlog, Sprint Backlog, and Increment support selection, execution, and review. Sprint Planning starts with a goal and selects realistic work within team capacity. Kanban visualizes continuous work and limits work in progress. Start less, finish more: use Scrum for planned product iterations and Kanban for continuous or unpredictable flow, including support work.",
+    "notes": [
+      {
+        "title": "Adapt through short feedback loops",
+        "source": "M6 - Week 6 - slides 3-4",
+        "body": "Predictive work plans more upfront and controls change; adaptive work proceeds in short cycles and uses learning and feedback to adjust. Agile emphasizes people and interaction, working solutions, customer collaboration, and responding to change. Its action loop is to plan a small useful result, deliver it, check feedback, learn, adapt, and improve. Agile does not mean no planning or no quality; it means plans can be updated as evidence changes."
+      },
+      {
+        "title": "Scrum accountabilities, events, and artifacts",
+        "source": "M6 - Week 6 - slides 5-7",
+        "body": "The Product Owner maximizes value and orders the Product Backlog. The Scrum Master helps the team use Scrum effectively and improve the process. Developers create the product Increment. Scrum events in the deck include the Sprint, Sprint Planning, Daily Scrum, Sprint Review, and Sprint Retrospective. The Product Backlog is the ordered list of product work; the Sprint Backlog is selected work for the current Sprint; the Increment is the usable result created by the end. Backlog order can change as the team learns."
+      },
+      {
+        "title": "Plan a Sprint using a goal and capacity",
+        "source": "M6 - Week 6 - slide 8",
+        "body": "Sprint Planning starts by understanding the Sprint Goal, reviewing the top ordered Product Backlog items, considering actual team capacity, selecting realistic work within that capacity, and creating the Sprint Backlog. Capacity constrains selection: do not promise more work than the team can reasonably complete. The lecture's classroom exercise uses a hypothetical capacity of 10 points and items estimated from 2 to 5 points; the points are exercise assumptions, not universal units."
+      },
+      {
+        "title": "Use Kanban to make flow and bottlenecks visible",
+        "source": "M6 - Week 6 - slides 9-14",
+        "body": "Kanban visualizes work in stages such as To Do, In Progress, Review, and Done, and supports continuous flow. WIP means work in progress; a WIP limit caps how many tasks can be in a stage at once. A crowded stage with waiting work signals a bottleneck. Limiting active work reduces switching and encourages finishing. The lecture contrasts timeboxed Scrum iterations and defined accountabilities with Kanban's continuous pull flow and WIP limits. Scrum can fit product work in iterations; Kanban can fit unpredictable support flow. Choose based on context."
+      }
+    ],
+    "must_memorize": [
+      {"text": "Agile loop: deliver small useful work, get feedback, learn, adapt priorities, improve continuously.", "source": "M6 - Week 6 - slide 4"},
+      {"text": "Product Owner orders the Product Backlog; Scrum Master helps the team use/improve Scrum; Developers create the Increment.", "source": "M6 - Week 6 - slide 6"},
+      {"text": "Artifacts: Product Backlog (ordered product work), Sprint Backlog (selected Sprint work), Increment (usable result).", "source": "M6 - Week 6 - slide 7"},
+      {"text": "Events: Sprint, Sprint Planning, Daily Scrum, Sprint Review, Sprint Retrospective.", "source": "M6 - Week 6 - slide 5"},
+      {"text": "WIP limit = maximum tasks allowed in a workflow stage; a crowded stage can expose a bottleneck.", "source": "M6 - Week 6 - slides 9-10"}
+    ],
+    "worked_examples": [
+      {
+        "title": "Select work for a 10-point Sprint capacity",
+        "source": "M6 - Week 6 - slide 8; point sizes are the lecture's classroom assumptions",
+        "problem": "A team has capacity of 10 points. Candidate items are estimated at 2, 3, 5, and 5 points. How can the team select a realistic Sprint Backlog?",
+        "steps": [
+          "Agree the Sprint Goal before selecting individual tasks.",
+          "Review and order candidate backlog items by value and relevance to the goal.",
+          "Select a set that totals no more than the stated capacity, such as 2 + 3 + 5 = 10.",
+          "If priorities or actual capacity make the set unrealistic, discuss and adjust before committing."
+        ],
+        "answer": "The 2-, 3-, and 5-point items fit the 10-point exercise capacity exactly. This is a classroom calculation, not a guarantee of delivery velocity or a universal Scrum rule."
+      }
+    ],
+    "confusing_pairs": [
+      {"first": "Product Backlog", "second": "Sprint Backlog", "difference": "The Product Backlog contains ordered product work; the Sprint Backlog is the selected work for the current Sprint.", "source": "M6 - Week 6 - slide 7"},
+      {"first": "Sprint Review", "second": "Sprint Retrospective", "difference": "The Review examines the product Increment and feedback; the Retrospective examines how the team worked and how to improve.", "source": "M6 - Week 6 - slide 5"},
+      {"first": "Scrum", "second": "Kanban", "difference": "Scrum organizes product work in timeboxed Sprints with defined accountabilities and events; Kanban emphasizes visual continuous flow and WIP limits.", "source": "M6 - Week 6 - slide 11"}
+    ],
+    "exam_traps": [
+      {"text": "Do not treat the Product Owner as the person who performs every task; the role orders work and maximizes value.", "source": "M6 - Week 6 - slides 6-7"},
+      {"text": "Do not start more tasks to appear busy. WIP limits exist to expose bottlenecks and help finish work.", "source": "M6 - Week 6 - slide 10"}
+    ],
+    "explain_prompts": [
+      {"prompt": "A support team receives unpredictable incoming work. Why might Kanban fit better than fixed Sprints?", "model_answer": "Kanban supports continuous flow, visualizes work as it arrives, and uses WIP limits to control overload and reveal bottlenecks. The team should still choose based on its context and needs.", "source": "M6 - Week 6 - slides 9-11"},
+      {"prompt": "Why must the Sprint Backlog reflect capacity and a Sprint Goal?", "model_answer": "The goal gives the work a coherent outcome, while capacity prevents the team from selecting more work than it can reasonably complete. Reviewing both supports a realistic plan.", "source": "M6 - Week 6 - slide 8"}
+    ]
+  },
+  {
+    "lecture_id": "itsm",
+    "module": "M7",
+    "week": "Week 8",
+    "summary_source": "M7 - Week 8 - slides 2-12",
+    "concepts_source": "M7 - Week 8 - slides 2-4, 7-10",
+    "summary_60s": "IT service management keeps a launched service useful and dependable. A service desk is the clear contact point that records, classifies, prioritizes, routes, and closes work. Incidents interrupt service; service requests ask for standard help; problems investigate underlying causes; changes make planned modifications safely. Priority depends on impact and urgency, not who complains loudest. Response is acknowledgement; resolution/restoration is when service is usable or the request is complete. Record tickets, follow a workflow, escalate when needed, and keep users updated.",
+    "notes": [
+      {
+        "title": "Move from delivering a project to running a service",
+        "source": "M7 - Week 8 - slides 2-3",
+        "body": "A project builds and launches a system; service management supports and improves it afterward. An IT service helps a user achieve an outcome. The customer defines needs and pays or authorizes the service; the user consumes it. One person can hold both roles, but distinguishing them helps support teams understand who uses the service and who defines or authorizes it. The service desk is the single point of contact: it receives requests through channels, records them, classifies and prioritizes them, routes them, and closes the ticket. A clear entry point avoids chaotic routing."
+      },
+      {
+        "title": "Classify tickets and maintain useful records",
+        "source": "M7 - Week 8 - slides 4-6",
+        "body": "An incident is an unplanned interruption or reduction in service quality; its goal is rapid restoration. A service request is a standard request for help, access, or information; its goal is consistent fulfillment. A problem is the underlying recurring cause of incidents; its goal is investigation and root-cause understanding. A change is a planned addition, update, or removal; its goal is controlled modification. A ticket record can include ID, reporter, affected service, description, type, impact, urgency, priority, owner, and status. One recurring outage can generate an incident to restore service, a problem record to investigate the cause, and later a change to deploy a permanent fix safely."
+      },
+      {
+        "title": "Prioritize by impact and urgency; know the SLA table",
+        "source": "M7 - Week 8 - slides 7-8; compare M10 - Week 11 - slides 7-8",
+        "body": "Impact describes how many people or services are affected and how seriously. Urgency describes how soon action is needed. The Week 8 slide states Priority = Impact x Urgency and shows P1 for high/high, P2 for high impact/low urgency, P3 for low impact/high urgency, and P4 for low/low. Priority is not determined by the loudest requester. The two lecture decks give different illustrative response/resolution targets; neither should be silently treated as a universal SLA. Every calculation or target question must state which lecture table applies or supply the target values."
+      },
+      {
+        "title": "Follow a workflow, communicate, and improve the service",
+        "source": "M7 - Week 8 - slides 9-12",
+        "body": "A typical flow is receive and log, classify and prioritize, fulfill a routine request or assign incident work, escalate when the team lacks access/skills or impact rises, confirm resolution with the user, and close. Link an incident to a problem or change when an underlying cause remains. User updates should say what happened, what is being done, and when the next update will arrive. The lecture also names a service catalog (menu of services), IT asset management (lifecycle of hardware/software/licenses), configuration management (relationships among components), knowledge management (searchable solutions), and service-level management (tracking service targets)."
+      }
+    ],
+    "must_memorize": [
+      {"text": "Incident = unplanned interruption/reduced quality; request = standard user need; problem = underlying cause; change = planned modification.", "source": "M7 - Week 8 - slide 4"},
+      {"text": "Priority = Impact x Urgency. P1 high/high; P2 high impact/low urgency; P3 low impact/high urgency; P4 low/low.", "source": "M7 - Week 8 - slide 7"},
+      {"text": "Response time is acknowledgement and start of help; resolution/restoration time is completion or usable service restoration.", "source": "M7 - Week 8 - slide 8"},
+      {"text": "Week 8 illustrative targets: P1 15 min / 2 h; P2 1 h / 4 h; P3 4 business h / 1 business day; P4 1 business day / 3 business days.", "source": "M7 - Week 8 - slide 8"},
+      {"text": "Week 11 has a different illustrative target table: P1 15 min / 4 h; P2 1 h / 8 h; P3 4 business h / 2 business days; P4 1 business day / 5 business days. State the table before calculating.", "source": "M10 - Week 11 - slide 8"}
+    ],
+    "worked_examples": [
+      {
+        "title": "A checkout outage recurs every Friday",
+        "source": "M7 - Week 8 - slides 6, 11",
+        "problem": "Checkout has failed on three Fridays. Each time the server was restarted and the incident was closed. What management record and next action are needed?",
+        "steps": [
+          "Keep an incident record for each interruption and restore normal service promptly.",
+          "Recognize that repeated failures indicate an underlying cause that has not been resolved.",
+          "Open or link a problem record and investigate the recurring pattern without unnecessarily disrupting live service.",
+          "Once a permanent fix is understood, test, approve, and deploy it through a controlled change."
+        ],
+        "answer": "Investigate the recurring cause under a problem record; deploy the permanent fix through a change. Closing restored incidents alone does not remove the root cause."
+      }
+    ],
+    "confusing_pairs": [
+      {"first": "Incident", "second": "Problem", "difference": "An incident is the service interruption to restore; a problem is the underlying cause to investigate.", "source": "M7 - Week 8 - slides 4, 6"},
+      {"first": "Response time", "second": "Resolution/restoration time", "difference": "Response measures acknowledgement and start of help; resolution/restoration measures when the request is complete or service is usable again.", "source": "M7 - Week 8 - slide 8"},
+      {"first": "User", "second": "Customer", "difference": "The user consumes the service outcome; the customer defines needs and pays or authorizes. One person may be both.", "source": "M7 - Week 8 - slide 2"}
+    ],
+    "exam_traps": [
+      {"text": "Do not call a recurring underlying cause an incident only; link the incident to problem investigation and a controlled change for the permanent fix.", "source": "M7 - Week 8 - slides 4, 6"},
+      {"text": "SLA warning: Week 8 and Week 11 target tables differ. A question must identify the applicable table or provide its targets.", "source": "M7 - Week 8 - slide 8; M10 - Week 11 - slide 8"},
+      {"text": "Do not confuse response acknowledgement with full resolution or service restoration.", "source": "M7 - Week 8 - slide 8"}
+    ],
+    "explain_prompts": [
+      {"prompt": "A VIP reports a minor issue while checkout is unavailable for all customers. How should the service desk prioritize?", "model_answer": "Use impact and urgency, not status or volume of complaints. The widespread checkout interruption has high impact and likely high urgency, so it belongs in the P1 high/high cell under the lecture's matrix.", "source": "M7 - Week 8 - slide 7"},
+      {"prompt": "What should a helpful incident update tell users?", "model_answer": "State what happened, what the team is doing, and when users can expect the next update. If service is restored through a workaround, distinguish that from a permanent fix.", "source": "M7 - Week 8 - slides 8-9"}
+    ]
+  },
+  {
+    "lecture_id": "risk-security",
+    "module": "M8",
+    "week": "Week 9",
+    "summary_source": "M8 - Week 9 - slides 2-14",
+    "concepts_source": "M8 - Week 9 - slides 2-10",
+    "summary_60s": "Information security protects confidentiality (authorized access), integrity (accurate, unaltered data), and availability (usable when needed). Describe risk as a chain: asset, threat, vulnerability, event, impact, and control. Score likelihood x impact to prioritize; the score is ordinal, not a probability. Use clearly labeled 5x5 or 3x3 bands, not mixed scales. Record owners and treatments in a living risk register. Avoid, mitigate, transfer/share, or accept risk; accountability remains after transfer. Compare inherent risk with residual risk after controls are implemented and verified.",
+    "notes": [
+      {
+        "title": "Explain the security objective and causal chain",
+        "source": "M8 - Week 9 - slides 2-4",
+        "body": "Confidentiality means only authorized access; integrity means information is accurate and unaltered; availability means systems and data can be used when needed. A risk scenario names the asset, a threat, a vulnerability, an event that could occur, and its impact. For example, a customer database is an asset, phishing is a threat, an employee account without MFA is a vulnerability, unauthorized access is an event, and data exposure is an impact. Controls such as MFA, training, and monitoring reduce likelihood or impact. The lecture groups risks as cybersecurity, operational, physical/environmental, third-party/cloud, and human/process."
+      },
+      {
+        "title": "Score and label likelihood-impact matrices",
+        "source": "M8 - Week 9 - slides 5-7",
+        "body": "The 5x5 lecture scales likelihood from 1 (rare) through 5 (almost certain); impact runs from 1 (negligible disruption) through 5 (critical, organization-wide consequence). Score = likelihood x impact. The 5x5 bands are Low 1-4, Medium 5-9, High 10-16, and Critical 17-25. The 3x3 alternative uses Low 1-2, Medium 3-4, and High 6-9. A 3x3 scale and a 5x5 scale are not interchangeable; label the scale for every score and do not mix them in one register without clear labels. Scores rank and compare risk; they are not precise probabilities or financial losses."
+      },
+      {
+        "title": "Keep a living risk register and choose a response",
+        "source": "M8 - Week 9 - slides 8-10",
+        "body": "A register documents, evaluates, assigns, and tracks risks. The slides show fields such as ID/asset, risk scenario, likelihood, impact, score/rating, action/control, and owner. Avoid means stopping an activity with unacceptable risk. Mitigate means reducing likelihood or impact through controls. Transfer/share shifts some financial consequence through arrangements such as contracts or insurance but does not remove accountability. Accept means formally retaining risk within approved tolerance, with an owner and monitoring. Controls can be preventive, detective, or corrective. Inherent risk is assessed before additional controls; residual risk remains after controls take effect and are verified."
+      },
+      {
+        "title": "Apply the method to an online retailer",
+        "source": "M8 - Week 9 - slides 11-14",
+        "body": "The lecture's retailer has an online store, customer information, cloud hosting, and 20 employees. Red flags include no MFA on administrator accounts, untested backups, and unencrypted staff laptops. A manager identifies critical assets and owners, coordinates technical staff and business leaders, prioritizes by business impact and resources, ensures policies/training/recovery plans exist, approves treatment, and escalates major risks. A useful response lists assets, threats and vulnerabilities, scores and prioritizes risks, chooses owned controls, and then estimates residual risk. Controls reduce risk but do not guarantee a precise score change."
+      }
+    ],
+    "must_memorize": [
+      {"text": "CIA: Confidentiality = authorized access; Integrity = accurate and unaltered; Availability = usable when needed.", "source": "M8 - Week 9 - slide 2"},
+      {"text": "Risk score = Likelihood x Impact; it is an ordinal prioritization aid, not a probability or exact loss estimate.", "source": "M8 - Week 9 - slide 5"},
+      {"text": "5x5 bands: Low 1-4; Medium 5-9; High 10-16; Critical 17-25.", "source": "M8 - Week 9 - slide 6"},
+      {"text": "3x3 bands: Low 1-2; Medium 3-4; High 6-9. Label the scale; do not mix 3x3 and 5x5 scores.", "source": "M8 - Week 9 - slide 7"},
+      {"text": "Responses: avoid, mitigate, transfer/share, accept. Transfer may shift financial consequence; accountability remains.", "source": "M8 - Week 9 - slide 9"}
+    ],
+    "worked_examples": [
+      {
+        "title": "Score risk and distinguish inherent from residual",
+        "source": "M8 - Week 9 - slides 5-10",
+        "problem": "For an administrator-account takeover, assess the lecture's illustrative inherent score L4 x I4. MFA is enforced and access monitoring is active; a later assessment estimates L2 x I4.",
+        "steps": [
+          "Calculate inherent score: 4 x 4 = 16, which falls in the 5x5 High band.",
+          "Record the account asset, phishing or credential threat, missing/weak safeguard vulnerability, event, impact, control owner, and treatment.",
+          "After controls are implemented and verified, calculate the illustrative residual score: 2 x 4 = 8.",
+          "Label the residual score as an assessment, keep an owner, and monitor whether the controls remain effective."
+        ],
+        "answer": "The slide's example moves from inherent 16 (High) to residual 8 (Medium) on its 5x5 bands. This is an illustrative judgment, not a guarantee that likelihood or impact will change exactly as scored."
+      }
+    ],
+    "confusing_pairs": [
+      {"first": "Threat", "second": "Vulnerability", "difference": "A threat is a potential cause of harm; a vulnerability is a weakness that can contribute to an adverse event.", "source": "M8 - Week 9 - slide 3"},
+      {"first": "Inherent risk", "second": "Residual risk", "difference": "Inherent risk is assessed before additional controls; residual risk is what remains after controls take effect.", "source": "M8 - Week 9 - slide 10"},
+      {"first": "Transfer", "second": "Remove accountability", "difference": "A contract or insurance can shift some financial consequence, but the organization still owns its risk decisions and oversight.", "source": "M8 - Week 9 - slide 9"}
+    ],
+    "exam_traps": [
+      {"text": "Never compare an unlabeled 3x3 score to a 5x5 score; state which scale and bands are being used.", "source": "M8 - Week 9 - slide 7"},
+      {"text": "Do not report a likelihood-impact score as a percentage probability or exact financial loss.", "source": "M8 - Week 9 - slide 5"},
+      {"text": "Do not claim a control guarantees zero risk or automatically lowers impact; reassess and justify residual risk.", "source": "M8 - Week 9 - slide 10"}
+    ],
+    "explain_prompts": [
+      {"prompt": "How do MFA and access monitoring address the account-takeover risk chain?", "model_answer": "MFA can make unauthorized access less likely when credentials are stolen; monitoring can help detect suspicious access. They are controls applied to a named risk, and the remaining risk must be reassessed and assigned an owner.", "source": "M8 - Week 9 - slides 3, 9-10"},
+      {"prompt": "Why does buying cyber insurance not end the manager's security responsibility?", "model_answer": "Insurance may transfer or share some financial consequence, but the organization remains accountable for its risk decisions, service continuity, controls, and monitoring.", "source": "M8 - Week 9 - slide 9"}
+    ]
+  },
+  {
+    "lecture_id": "team-orchestration",
+    "module": "M9",
+    "week": "Week 10",
+    "summary_source": "M9 - Week 10 - slides 2-15",
+    "concepts_source": "M9 - Week 10 - slides 3-10",
+    "summary_60s": "IT managers orchestrate specialists by clarifying outcomes, role ownership, decision paths, and communication. RACI distinguishes doing the work from owning the outcome. A communication plan identifies who needs what, when, through which channel, and who sends it. Good delegation provides an outcome plus authority, context, and support rather than dictating every step. Resolve conflict by checking facts, hearing perspectives, agreeing on objectives and constraints, comparing trade-offs, and assigning decisions/actions. Build psychological safety while maintaining technical standards; give feedback as behavior, impact, next step.",
+    "notes": [
+      {
+        "title": "Coordinate specialist roles and accountability",
+        "source": "M9 - Week 10 - slides 2-4",
+        "body": "Delivery may involve a Product Owner, developer, QA, service desk, IT manager, security specialist, DevOps, and team lead. Titles do not automatically determine accountability; one person may hold multiple roles. RACI makes task ownership visible: Responsible does the work, Accountable owns the final outcome (normally one A per activity), Consulted provides input, and Informed receives updates. It is a coordination aid for decision paths, not a replacement for everyday collaboration."
+      },
+      {
+        "title": "Match communication to the audience and urgency",
+        "source": "M9 - Week 10 - slides 5-6",
+        "body": "A communication plan answers five questions: who needs the information, what they need, when they need it, which channel to use, and who sends it. Routine coordination can use brief stand-ups or asynchronous updates about progress, blockers, and next steps. Technical decisions should be recorded with context, options, rationale, and an owner. Stakeholder updates should summarize business impact, risks, decisions needed, and the next update time. Incidents need a designated channel, incident commander, time-stamped updates, and clear escalation. The sample portal-upgrade plan varies audience, channel, trigger, and sender."
+      },
+      {
+        "title": "Delegate outcomes and resolve conflict constructively",
+        "source": "M9 - Week 10 - slides 7-8",
+        "body": "Delegation assigns an outcome together with appropriate authority, information, and support. Micromanagement controls every step and can ignore context; useful delegation states the result, boundaries, expected check-ins, and escalation conditions. When conflict arises, separate observable facts from assumptions, hear perspectives without premature blame, clarify shared objectives and constraints (such as quality, security, and deadline), compare options using evidence and trade-offs, then agree on a decision owner, actions, and follow-up deadline."
+      },
+      {
+        "title": "Create conditions for reliable team performance",
+        "source": "M9 - Week 10 - slides 9-15",
+        "body": "The lecture names meaningful goals, autonomy, learning opportunities, manageable workloads, and fair treatment as motivation drivers. Psychological safety means people can raise concerns, admit mistakes, and ask questions without humiliation; it does not remove accountability or technical standards. Actionable feedback is timely, specific, and respectful: describe the behavior, its impact, and a next step. Keep performance feedback separate from root-cause analysis. Remote/hybrid challenges include time-zone gaps, meeting fatigue, loss of informal context, knowledge silos, and distributed-data risk; mitigations include overlap hours for urgent work, agendas/action owners, asynchronous updates, visible task boards, written decision records, approved tools, and access controls. During a major outage, one incident commander coordinates technical work and user updates."
+      }
+    ],
+    "must_memorize": [
+      {"text": "RACI: Responsible performs; Accountable owns the final outcome; Consulted advises; Informed receives updates. Normally one A per activity.", "source": "M9 - Week 10 - slide 4"},
+      {"text": "Communication 5 Ws: who needs it, what information, when, which channel, and who sends it.", "source": "M9 - Week 10 - slide 5"},
+      {"text": "Conflict flow: facts -> perspectives -> shared objective and constraints -> evidence/trade-offs -> owner, actions, follow-up.", "source": "M9 - Week 10 - slide 8"},
+      {"text": "Feedback formula: behavior -> impact -> next step; keep it separate from root-cause analysis.", "source": "M9 - Week 10 - slide 10"},
+      {"text": "Incident communication needs a designated channel, incident commander, time-stamped updates, and escalation.", "source": "M9 - Week 10 - slide 5"}
+    ],
+    "worked_examples": [
+      {
+        "title": "Coordinate a retail-platform outage",
+        "source": "M9 - Week 10 - slides 12-13",
+        "problem": "A retail platform crashes during a promotion. Support records complaints, developers inspect logs separately, infrastructure suspects a database bottleneck, and management asks for an ETA. Updates conflict and teams repeat work.",
+        "steps": [
+          "Name an incident commander and a designated incident channel.",
+          "Use one time-stamped status stream; distinguish known facts from hypotheses and assign technical investigation owners.",
+          "Set a communication owner to tell stakeholders the impact, actions underway, and next update time; do not invent an ETA without evidence.",
+          "Use a RACI for triage, technical investigation, restoration decision, user communication, and post-review.",
+          "After restoration, review the response and assign follow-up actions."
+        ],
+        "answer": "Clear command, ownership, and communication reduce duplicated work and contradictory messages. An ETA should be evidence-based; if unknown, state when the next update will come."
+      }
+    ],
+    "confusing_pairs": [
+      {"first": "Responsible", "second": "Accountable", "difference": "Responsible performs work; Accountable owns the final result and decision.", "source": "M9 - Week 10 - slide 4"},
+      {"first": "Delegation", "second": "Micromanagement", "difference": "Delegation provides an outcome, authority, context, and support; micromanagement controls each step without sufficient outcome context.", "source": "M9 - Week 10 - slide 7"},
+      {"first": "Performance feedback", "second": "Root-cause analysis", "difference": "Feedback addresses a person's observable behavior, impact, and next step; root-cause analysis investigates system conditions and causes.", "source": "M9 - Week 10 - slide 10"}
+    ],
+    "exam_traps": [
+      {"text": "Do not send every audience the same detail. Tailor channel, urgency, impact, owner, and next update.", "source": "M9 - Week 10 - slides 5-6"},
+      {"text": "Do not blame a person during incident diagnosis. Establish facts and analyze causes separately from performance feedback.", "source": "M9 - Week 10 - slides 8-10"}
+    ],
+    "explain_prompts": [
+      {"prompt": "A developer wants to release on Friday, but QA reports a serious defect. How should the manager structure the disagreement?", "model_answer": "Establish observable facts, hear both perspectives, clarify shared objectives and constraints such as quality, security, and deadline, compare options and trade-offs, identify the decision owner, record actions, and set follow-up.", "source": "M9 - Week 10 - slide 8"},
+      {"prompt": "How can a team encourage people to report mistakes without lowering standards?", "model_answer": "Create psychological safety so concerns and mistakes can be raised without humiliation, then use evidence-based root-cause analysis and maintain technical standards and clear accountability.", "source": "M9 - Week 10 - slide 9"}
+    ]
+  },
+  {
+    "lecture_id": "performance",
+    "module": "M10",
+    "week": "Week 11",
+    "summary_source": "M10 - Week 11 - slides 2-15",
+    "concepts_source": "M10 - Week 11 - slides 3-8, 11-13",
+    "summary_60s": "A metric is any measured quantity; a KPI is selected to track an important objective; a target is the desired level; an SLA is an agreement about service performance and responsibility. Define measurement windows, data sources, owners, and actions. Availability = (scheduled time - downtime) / scheduled time x 100. Also calculate response, resolution, and SLA-compliance measures. A breach is a signal to restore, communicate, investigate, and assign corrective action; it does not automatically imply a penalty. Compare budgets using CapEx/OpEx, fixed/variable and direct/indirect costs, TCO, and variance.",
+    "notes": [
+      {
+        "title": "Choose measures that support real outcomes",
+        "source": "M10 - Week 11 - slides 2-4, 6-7",
+        "body": "A metric is any measured quantity. A KPI is selected because it is linked to an important objective and helps guide decisions. A target states the desired performance level. An SLA agrees expected service performance and responsibilities. A useful dashboard connects a business goal to an IT objective, KPI and target, data source, owner, and action. Measures should reflect outcomes: high ticket closure counts can be a vanity metric if users repeatedly reopen tickets. Pair technical measures with satisfaction, reliability, responsiveness, security, and usability where relevant; hitting a number while frustrating users can still mean poor performance."
+      },
+      {
+        "title": "Calculate service performance consistently",
+        "source": "M10 - Week 11 - slides 5, 8-9, 15",
+        "body": "Availability percentage = (scheduled time - counted downtime) / scheduled time x 100. Mean response time = total time to first response / number of eligible tickets. Mean resolution time = total time to resolution / number of resolved tickets. SLA compliance = eligible tickets meeting the SLA / eligible tickets x 100. Define the measurement window and eligible population consistently. For a 30-day month of 720 scheduled hours, 99.9% availability permits 0.1% downtime, or 0.72 hours = 43.2 minutes. First response acknowledges and starts help; restoration is when usable service returns, potentially by workaround."
+      },
+      {
+        "title": "Design and respond to an SLA",
+        "source": "M10 - Week 11 - slides 7-10",
+        "body": "An SLA blueprint states service coverage and hours, priority levels, response and resolution/restoration targets, measurement rules, escalation paths, and exclusions. Internal targets may be stricter than the agreement to leave a safety margin. Week 11's illustrative priority targets differ from the Week 8 slide; label the table used. When a target is missed, confirm the measurement, restore service, communicate, document the breach, investigate the cause, assign corrective actions, and review results. A breach is a signal, not proof of cause, and does not automatically mean a financial penalty; remedies depend on the agreement."
+      },
+      {
+        "title": "Compare spending and correct the spreadsheet logic",
+        "source": "M10 - Week 11 - slides 11-14",
+        "body": "CapEx is investment in assets or upfront cost; OpEx is ongoing operating cost. Fixed cost is stable within a period; variable cost changes with usage. Direct costs are traceable to a service; indirect costs are shared overhead. TCO includes acquisition, implementation, operation, support, training, and retirement. Budget variance = actual spending - planned spending; positive means over plan and negative means under plan. Prioritize mandatory security/compliance, then critical service reliability, then improvements by business value. The spreadsheet slide's nested IF is malformed; the corrected direction-aware formula compares actual C2 with target B2 and labels direction D2."
+      }
+    ],
+    "must_memorize": [
+      {"text": "Availability % = (scheduled time - counted downtime) / scheduled time x 100.", "source": "M10 - Week 11 - slide 5"},
+      {"text": "Mean response = total time to first response / eligible tickets; mean resolution = total time to resolution / resolved tickets.", "source": "M10 - Week 11 - slide 5"},
+      {"text": "SLA compliance % = eligible tickets meeting SLA / eligible tickets x 100.", "source": "M10 - Week 11 - slide 5"},
+      {"text": "Budget variance = actual spending - planned spending; positive is over plan.", "source": "M10 - Week 11 - slide 13"},
+      {"text": "Corrected direction-aware spreadsheet formula: =IF(D2=\"Higher\",IF(C2>=B2,\"Met\",\"Missed\"),IF(C2<=B2,\"Met\",\"Missed\")). The slide's printed formula is malformed.", "source": "M10 - Week 11 - slide 14; corrected formula stated in the course brief"}
+    ],
+    "worked_examples": [
+      {
+        "title": "Availability with counted outages and excluded maintenance",
+        "source": "M10 - Week 11 - slides 5, 9; scenario and exclusions supplied in the course brief",
+        "problem": "A 30-day service has a 99.9% target, two counted outages of 25 and 40 minutes, and 30 minutes of maintenance excluded by the SLA. For this question, scheduled time remains 720 hours.",
+        "steps": [
+          "Add only counted downtime: 25 + 40 = 65 minutes. Excluded maintenance is not counted.",
+          "Compute the target downtime allowance: 0.1% of 720 hours = 0.72 hours = 43.2 minutes.",
+          "Convert counted downtime: 65 / 60 = 1.083333 hours.",
+          "Availability = (720 - 1.083333) / 720 x 100 = approximately 99.8495%, or 99.85% to two decimal places."
+        ],
+        "answer": "Counted availability is about 99.85%, so the 99.9% target is missed. Counted downtime (65 minutes) exceeds the 43.2-minute allowance."
+      },
+      {
+        "title": "Compare three- and four-year total costs",
+        "source": "M10 - Week 11 - slides 11-12; scenario terms supplied in the course brief",
+        "problem": "Option A costs $8,000 upfront and $2,000 per year. Option B costs $1,000 upfront and $4,000 per year. Compare simple undiscounted totals over three and four years.",
+        "steps": [
+          "Three years: A = 8,000 + 3(2,000) = $14,000; B = 1,000 + 3(4,000) = $13,000.",
+          "Four years: A = 8,000 + 4(2,000) = $16,000; B = 1,000 + 4(4,000) = $17,000.",
+          "State that these totals omit discounting and any costs not listed in the scenario."
+        ],
+        "answer": "B is $1,000 cheaper over three years; A is $1,000 cheaper over four years. This comparison uses only the supplied cost assumptions."
+      }
+    ],
+    "confusing_pairs": [
+      {"first": "Metric", "second": "KPI", "difference": "A metric is any measured quantity; a KPI is intentionally linked to an important objective.", "source": "M10 - Week 11 - slides 3-4"},
+      {"first": "Target", "second": "SLA", "difference": "A target is a desired level; an SLA is an agreement defining service performance and responsibilities, including how it is measured.", "source": "M10 - Week 11 - slide 7"},
+      {"first": "Response time", "second": "Resolution/restoration time", "difference": "Response is acknowledgement and start of help; resolution/restoration is completion or usable service restoration.", "source": "M10 - Week 11 - slides 5, 8"}
+    ],
+    "exam_traps": [
+      {"text": "Do not include excluded maintenance in counted downtime when the question states it is excluded; keep the stated scheduled-time denominator.", "source": "M10 - Week 11 - slides 5, 9"},
+      {"text": "Do not infer a financial penalty from an SLA breach without checking the agreement.", "source": "M10 - Week 11 - slide 10"},
+      {"text": "Do not treat a positive variance as under budget: actual minus planned is positive when actual exceeds plan.", "source": "M10 - Week 11 - slide 13"},
+      {"text": "Warning: the Week 11 spreadsheet formula is malformed on the slide. Use the corrected formula in the memorization box and verify whether higher or lower is better.", "source": "M10 - Week 11 - slide 14"}
+    ],
+    "explain_prompts": [
+      {"prompt": "A team meets its availability target but users complain that the service is difficult to use. Is performance necessarily good?", "model_answer": "No. Availability is one technical measure. Combine it with relevant user-centered measures such as satisfaction, responsiveness, usability, and service quality, and check whether the service supports its business goal.", "source": "M10 - Week 11 - slides 2, 6"},
+      {"prompt": "A service misses an SLA target. What should the manager do before concluding that a vendor owes a penalty?", "model_answer": "Confirm the measurement window and exclusions, restore service, communicate, document the breach, investigate the cause, assign corrective actions, and review the agreement's remedies. A breach does not automatically imply a financial penalty.", "source": "M10 - Week 11 - slides 7, 10"}
+    ]
+  }
+]

@@ -4,9 +4,11 @@ from fastapi import HTTPException
 
 from app.main import (
     CONTENT,
+    STUDY_GUIDES,
     QUESTION_BANK,
     get_glossary,
     get_lecture,
+    get_model_answer,
     get_mock_exam,
     get_quiz,
     grade_quiz,
@@ -23,6 +25,41 @@ class StudyApiTests(unittest.TestCase):
         self.assertIn("explanation", notes)
         self.assertNotIn("questions", notes)
         self.assertEqual(notes["id"], "itsm")
+        self.assertIn("study_guide", notes)
+        self.assertEqual(notes["study_guide"]["module"], "M7")
+        self.assertNotIn("model_answer", notes["study_guide"]["explain_prompts"][0])
+
+    def test_self_explanation_answer_is_loaded_on_request(self):
+        answer = get_model_answer("foundations", 0)
+        self.assertIn("connects people", answer["model_answer"])
+        for lecture_id, prompt_index in (("unknown", 0), ("foundations", 99)):
+            with self.subTest(lecture_id=lecture_id, prompt_index=prompt_index):
+                with self.assertRaises(HTTPException):
+                    get_model_answer(lecture_id, prompt_index)
+
+    def test_all_modules_have_sourced_complete_study_sections(self):
+        self.assertEqual(set(STUDY_GUIDES), {lecture["id"] for lecture in CONTENT["lectures"]})
+        for guide in STUDY_GUIDES.values():
+            with self.subTest(module=guide.module):
+                allowed_source_modules = {guide.module}
+                if guide.module == "M7":
+                    allowed_source_modules.add("M10")
+                self.assertGreaterEqual(len(guide.notes), 3)
+                sourced_items = [
+                    *guide.notes,
+                    *guide.must_memorize,
+                    *guide.worked_examples,
+                    *guide.confusing_pairs,
+                    *guide.exam_traps,
+                    *guide.explain_prompts,
+                ]
+                self.assertTrue(
+                    all(
+                        any(item.source.startswith(module) for module in allowed_source_modules)
+                        for item in sourced_items
+                    )
+                )
+                self.assertGreaterEqual(len(guide.worked_examples), 1)
 
     def test_quiz_is_scoped_to_selected_lecture_and_hides_answers(self):
         quiz = get_quiz(lecture_id="agile", limit=20)

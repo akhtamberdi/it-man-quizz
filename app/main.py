@@ -8,10 +8,21 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from app.models import StudyGuide
+
 
 CONTENT: dict[str, Any] = json.loads(
     Path(__file__).with_name("content.json").read_text(encoding="utf-8")
 )
+STUDY_GUIDES = {
+    guide.lecture_id: guide
+    for guide in (
+        StudyGuide.model_validate(item)
+        for item in json.loads(
+            Path(__file__).with_name("study_guides.json").read_text(encoding="utf-8")
+        )
+    )
+}
 LECTURES = {lecture["id"]: lecture for lecture in CONTENT["lectures"]}
 QUESTION_BANK = {}
 for lecture in CONTENT["lectures"]:
@@ -70,7 +81,26 @@ def get_lecture(lecture_id: str) -> dict[str, Any]:
     lecture = LECTURES.get(lecture_id)
     if lecture is None:
         raise HTTPException(status_code=404, detail="Lecture not found")
-    return {key: value for key, value in lecture.items() if key != "questions"}
+    guide = STUDY_GUIDES.get(lecture_id)
+    if guide is None:
+        raise HTTPException(status_code=500, detail="Study guide is not configured")
+    public_guide = guide.model_dump()
+    for prompt in public_guide["explain_prompts"]:
+        prompt.pop("model_answer")
+    return {
+        **{key: value for key, value in lecture.items() if key != "questions"},
+        "study_guide": public_guide,
+    }
+
+
+@app.get("/api/lectures/{lecture_id}/explanations/{prompt_index}", tags=["study"])
+def get_model_answer(lecture_id: str, prompt_index: int) -> dict[str, str]:
+    guide = STUDY_GUIDES.get(lecture_id)
+    if guide is None:
+        raise HTTPException(status_code=404, detail="Lecture not found")
+    if prompt_index < 0 or prompt_index >= len(guide.explain_prompts):
+        raise HTTPException(status_code=404, detail="Explanation not found")
+    return {"model_answer": guide.explain_prompts[prompt_index].model_answer}
 
 
 @app.get("/api/glossary", tags=["study"])

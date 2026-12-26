@@ -134,11 +134,58 @@ h3 { font-size: 14px; letter-spacing: -.2px; margin-bottom: 8px; }
 .glossary-item p { color: var(--muted); font-size: 11px; line-height: 1.55; margin: 0; }
 .glossary-item button { color: var(--teal); border: 0; background: none; font-size: 10px; font-weight: 600; white-space: nowrap; }
 .error-message { padding: 15px 17px; border: 1px solid #f0cfcb; border-radius: 9px; color: #934c47; background: #fff7f6; font-size: 12px; }
+.module-heading { margin-top: 20px; }
+.module-heading .page-intro { margin-bottom: 17px; }
+.summary-card { border-left: 3px solid var(--teal); }
+.section-title-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.section-title-row h2 { margin: 0 0 9px; }
+.reading-time { color: var(--teal); font-size: 9px; font-weight: 700; letter-spacing: 1px; }
+.guide-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 17px; align-items: start; margin-top: 18px; }
+.guide-main, .guide-sidebar { min-width: 0; }
+.guide-section { margin-top: 25px; }
+.guide-section:first-child { margin-top: 0; }
+.guide-section > .section-heading { margin: 0 0 11px; }
+.guide-note, .example-card, .explain-card { margin-bottom: 10px; }
+.guide-note h3, .example-card h3, .explain-card h3 { font-size: 14px; }
+.guide-note p, .example-card p, .explain-card p { color: #59677c; font-size: 12px; line-height: 1.8; }
+.source-tag { display: inline-flex; color: #63748b; background: #f0f3f6; border-radius: 5px; padding: 4px 6px; margin-top: 10px; font: 600 9px/1.45 "DM Sans", sans-serif; letter-spacing: .15px; }
+.memory-box { border: 1px solid #ead8a8; background: #fffaf0; border-radius: 12px; padding: 19px 20px; margin-top: 19px; }
+.memory-box .section-title-row { margin-bottom: 8px; }
+.memory-box .section-title-row h2 { font-size: 18px; }
+.memory-icon { display: grid; place-items: center; width: 23px; height: 23px; border-radius: 7px; color: #795b1e; background: #f7e9be; font: 700 13px Manrope, sans-serif; }
+.memory-list, .trap-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.memory-list li, .trap-list li { border-top: 1px solid rgba(164, 139, 77, .16); padding-top: 10px; color: #4f4b40; font-size: 12px; line-height: 1.7; }
+.memory-list li:first-child, .trap-list li:first-child { border-top: 0; padding-top: 0; }
+.memory-list .source-tag, .trap-list .source-tag { display: table; }
+.example-problem { padding: 11px 13px; border-radius: 8px; background: #f5f7fa; }
+.step-list { color: #59677c; font-size: 11px; line-height: 1.75; padding-left: 19px; }
+.step-list li { margin: 6px 0; padding-left: 3px; }
+.example-card .example-answer { padding: 11px 13px; border-radius: 8px; background: #eff8f5; color: #315e54; margin: 12px 0 0; }
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: white; }
+.comparison-table { border-collapse: collapse; width: 100%; min-width: 700px; text-align: left; }
+.comparison-table th, .comparison-table td { border-bottom: 1px solid #edf0f3; padding: 11px 12px; vertical-align: top; font-size: 10px; line-height: 1.65; }
+.comparison-table thead th { color: #69778c; background: #f6f8fa; font-size: 9px; letter-spacing: .45px; text-transform: uppercase; }
+.comparison-table tbody th { color: #263650; font-size: 11px; }
+.comparison-table tbody tr:last-child th, .comparison-table tbody tr:last-child td { border-bottom: 0; }
+.comparison-table .source-tag { white-space: normal; min-width: 100px; }
+.trap-list li { border-color: #edf0f3; color: #59677c; }
+.explain-card details { border-top: 1px solid #edf0f3; padding-top: 10px; }
+.explain-card summary { color: var(--teal); font-size: 11px; font-weight: 700; cursor: pointer; }
+.explain-card summary:focus-visible, .nav-item:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #57b8aa; outline-offset: 3px; }
+.explain-card details p { margin: 10px 0 0; }
+.source-note { background: #edf4f3; border: 1px solid #d5e7e4; border-radius: 10px; padding: 15px; margin-top: 12px; }
+.source-note strong, .source-note span { display: block; }
+.source-note strong { font: 700 12px Manrope, sans-serif; }
+.source-note span { color: var(--teal); font-size: 11px; margin-top: 7px; }
+.source-note p { color: #718179; font-size: 10px; line-height: 1.6; margin: 8px 0 0; }
+.coverage-note { display: flex; flex-wrap: wrap; gap: 7px 12px; align-items: baseline; padding: 11px 14px; border-left: 3px solid #d5a44d; border-radius: 7px; background: #fffaf0; color: #68604e; font-size: 11px; }
+.coverage-note strong { color: #4a4231; font-size: 11px; }
 
 @media (max-width: 900px) {
   .app-shell { grid-template-columns: 205px minmax(0, 1fr); }
   .topbar, .page-content { padding-left: 25px; padding-right: 25px; }
   .hero { grid-template-columns: 1fr 150px; padding: 27px; }
+  .guide-layout { grid-template-columns: minmax(0, 1fr) 220px; gap: 12px; }
   .hero-visual { width: 125px; height: 125px; }
   .hero-visual::before { width: 90px; height: 90px; }
   .hero-visual::after { width: 57px; height: 57px; }
@@ -166,11 +213,25 @@ h3 { font-size: 14px; letter-spacing: -.2px; margin-bottom: 8px; }
   .stat-icon { width: 28px; height: 28px; }
   .stat-card strong { font-size: 16px; }
   .stat-card span:last-child { font-size: 9px; }
-  .lecture-grid, .feature-grid, .lecture-layout { grid-template-columns: 1fr; }
+  .lecture-grid, .feature-grid, .lecture-layout, .guide-layout { grid-template-columns: 1fr; }
+  .guide-sidebar { order: -1; }
+  .guide-sidebar > .content-card { padding: 15px; }
+  .guide-sidebar .concept-list { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .guide-sidebar .concept-item { border-bottom: 0; }
+  .memory-box { padding: 16px; }
   .answer-list { grid-template-columns: 1fr; }
   .glossary-item { grid-template-columns: 1fr auto; gap: 7px; }
   .glossary-item p { grid-column: 1 / -1; grid-row: 2; }
   .toolbar { flex-wrap: wrap; }
   .toolbar .search-input { flex-basis: 100%; }
   .quiz-header { align-items: start; flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }

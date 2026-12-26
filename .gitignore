@@ -5,6 +5,6 @@ __pycache__/
 .pytest_cache/
 .env
 
-# Keep original lecture files local; the repository contains concise study notes.
+# Keep original lecture files local; the repository contains study guides.
 IT-in-Management-Lectures-Full/
 
