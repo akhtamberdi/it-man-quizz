@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101a2d">
+    <meta name="description" content="Study IT management with concise lecture notes, quizzes, mock exams, and a searchable glossary.">
+    <title>IT Management Study Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" data-action="home">
+          <span class="brand-mark" aria-hidden="true">IT</span>
+          <span><strong>Study Hub</strong><small>IT Management</small></span>
+        </a>
+        <p class="nav-label">LEARNING</p>
+        <nav class="main-nav">
+          <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span>Overview</button>
+          <button class="nav-item" data-view="lectures"><span class="nav-icon">▤</span>Lecture library</button>
+          <button class="nav-item" data-view="practice"><span class="nav-icon">✳</span>Practice quiz</button>
+          <button class="nav-item" data-view="exam"><span class="nav-icon">◷</span>Mock exam</button>
+          <button class="nav-item" data-view="glossary"><span class="nav-icon">Aa</span>Glossary</button>
+        </nav>
+        <div class="sidebar-note">
+          <span class="note-spark">✦</span>
+          <strong>Learn at your pace</strong>
+          <p>Review a topic, check what stuck, and come back whenever you need.</p>
+        </div>
+        <div class="sidebar-footer"><span class="status-dot"></span> Your study space</div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>IT Management</span><span class="crumb-divider">/</span><strong id="current-section">Overview</strong></div>
+          <button class="topbar-link" data-view="glossary">Browse glossary <span aria-hidden="true">↗</span></button>
+        </header>
+        <div id="app" class="page-content" aria-live="polite">
+          <div class="loading-state">Getting your study space ready…</div>
+        </div>
+        <footer class="page-footer"><span>IT Management Study Hub</span><span>Study guide · Not a substitute for your course materials</span></footer>
+      </main>
+    </div>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: it-management-study
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+

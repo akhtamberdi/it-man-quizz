@@ -1,0 +1,278 @@
+{
+  "lectures": [
+    {
+      "id": "foundations",
+      "title": "IT Management Foundations",
+      "week": "Lecture 1",
+      "category": "Foundations",
+      "summary": "IT management connects people, technology, processes, and organizational needs so technology reliably supports business goals.",
+      "explanation": "IT management is more than maintaining computers. Managers decide which technology problems matter, organize people and budgets, establish repeatable processes, and check whether services create the intended value. Good decisions balance user needs, cost, risk, and available capacity. Without clear ownership and shared processes, common symptoms include duplicate tools, delayed projects, confusing support channels, and unmanaged risk.",
+      "takeaways": [
+        "Connect IT decisions to a specific organizational goal.",
+        "Consider people, technology, processes, and business needs together.",
+        "Treat reliable services and useful outcomes—not technology for its own sake—as the objective."
+      ],
+      "concepts": [
+        {"term": "IT management", "definition": "Planning, organizing, coordinating, controlling, and improving technology resources and services to support organizational goals."},
+        {"term": "IT service", "definition": "A capability that helps a user or customer achieve an outcome, such as accessing shared files or completing an online payment."},
+        {"term": "Business-IT alignment", "definition": "The practice of selecting and operating technology in ways that support business priorities."}
+      ],
+      "questions": [
+        {"id": "foundations-1", "prompt": "A company has duplicate tools, unclear support ownership, and a delayed project. What is the most useful management response?", "choices": ["Buy new hardware first", "Coordinate people, processes, and technology around business needs", "Measure only the number of computers", "Move every team to a different tool"], "answer": 1, "explanation": "These symptoms cross people, process, and technology boundaries, so they need coordinated management rather than a single technical purchase."},
+        {"id": "foundations-2", "prompt": "Which is the best description of the purpose of IT management?", "choices": ["To maximize the number of technologies in use", "To eliminate all change from IT", "To ensure technology resources and services support organizational goals", "To make every IT decision without business input"], "answer": 2, "explanation": "IT management connects technology resources and services to organizational objectives."},
+        {"id": "foundations-3", "prompt": "A team chooses a platform because it is popular, without checking user needs or operating costs. What has it overlooked?", "choices": ["The relationship between technology, business needs, and resources", "The need to add more tools", "The difference between a user and a manager", "The value of having no process"], "answer": 0, "explanation": "Technology selection should be evaluated against business needs and constraints, not popularity alone."}
+      ]
+    },
+    {
+      "id": "accountability",
+      "title": "IT Organization & Accountability",
+      "week": "Lecture 2",
+      "category": "People & organization",
+      "summary": "Clear roles and decision paths prevent work from being duplicated, delayed, or left without an owner.",
+      "explanation": "An IT organization defines how work, decisions, and communication are coordinated. A developer, service desk, team lead, IT manager, CIO, and CTO may all contribute, but job titles alone do not establish who owns a particular outcome. Define responsibility for doing the work, identify who makes the final decision, and make escalation paths visible. The exact structure can vary with organization size; small organizations often combine roles.",
+      "takeaways": [
+        "Assign clear responsibility and decision authority for important work.",
+        "Make escalation and communication paths visible.",
+        "Adapt role structures to organizational size without leaving outcomes ownerless."
+      ],
+      "concepts": [
+        {"term": "Responsibility", "definition": "The defined duty to perform a task or contribute to a piece of work."},
+        {"term": "Accountability", "definition": "Ownership of the final outcome and the obligation to answer for it."},
+        {"term": "CIO", "definition": "Chief Information Officer; typically connects IT strategy, investment, governance, and business priorities."},
+        {"term": "CTO", "definition": "Chief Technology Officer; typically guides technology direction, architecture, and technical capability."}
+      ],
+      "questions": [
+        {"id": "accountability-1", "prompt": "A service outage is being passed between teams because nobody owns the resolution. What should the manager clarify first?", "choices": ["The team's office locations", "Ownership, decision authority, and escalation paths", "A new job title for every employee", "The number of meetings this month"], "answer": 1, "explanation": "The failure is organizational: ownership and the path to a decision are unclear."},
+        {"id": "accountability-2", "prompt": "Which responsibility most commonly belongs to a CIO?", "choices": ["Connecting IT investment and priorities to business strategy", "Writing every application feature", "Approving every help-desk ticket", "Maintaining each employee's workstation"], "answer": 0, "explanation": "The CIO commonly focuses on business-facing IT strategy, governance, and investment."},
+        {"id": "accountability-3", "prompt": "Why might a small company combine several IT roles in one person?", "choices": ["Accountability is unnecessary in small companies", "Organizational structures should fit available scale and capacity", "Technical teams should not communicate", "Every company must use the same org chart"], "answer": 1, "explanation": "Roles and reporting structures vary with organization size; clear ownership still matters when roles are combined."}
+      ]
+    },
+    {
+      "id": "strategy-governance",
+      "title": "IT Strategy & Governance",
+      "week": "Week 3",
+      "category": "Strategy",
+      "summary": "IT strategy chooses how technology will support business goals; governance defines who can make which decisions.",
+      "explanation": "Organizations have more possible technology initiatives than budget or capacity. Strategy turns business goals into a set of IT objectives and priorities, choosing where investment can create the most value. Governance provides decision rights, principles, and oversight so those choices are consistent and risks are visible. A useful initiative explains the business goal, the IT contribution, expected value, constraints, and who has authority to approve it.",
+      "takeaways": [
+        "Start with a business goal, then define the IT contribution.",
+        "Prioritize initiatives using value, cost, risk, and capacity.",
+        "Use governance to clarify decision rights and oversight."
+      ],
+      "concepts": [
+        {"term": "IT strategy", "definition": "A set of choices and priorities describing how IT will support organizational goals."},
+        {"term": "IT governance", "definition": "The decision rights, oversight, and accountability that guide IT investment and behavior."},
+        {"term": "Decision right", "definition": "The authority assigned to a person or group to make a defined type of decision."},
+        {"term": "Strategic alignment", "definition": "The fit between an organization's business priorities and its IT goals and investments."}
+      ],
+      "questions": [
+        {"id": "strategy-governance-1", "prompt": "A university has a limited budget and requests for Wi-Fi, security, and a new learning platform. What should guide prioritization?", "choices": ["Which request arrived last", "Business value, cost, risk, and capacity", "Which technology is newest", "A rule that every request gets equal funding"], "answer": 1, "explanation": "Priorities should compare expected value with costs, risks, and the capacity to deliver."},
+        {"id": "strategy-governance-2", "prompt": "What is the primary purpose of IT governance?", "choices": ["To define decision authority and oversight for IT", "To replace business goals with technical preferences", "To ensure every decision is made by one engineer", "To prevent IT projects from being measured"], "answer": 0, "explanation": "Governance makes decision rights and oversight clear so IT choices are accountable and aligned."},
+        {"id": "strategy-governance-3", "prompt": "Which statement best demonstrates business-IT alignment?", "choices": ["We will buy the newest database available", "We will reduce student service interruptions by improving the systems that support online learning", "We will increase the number of servers by 20 percent", "We will migrate because another company did"], "answer": 1, "explanation": "It starts with an organizational outcome and describes how IT contributes to it."}
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "title": "IT Infrastructure & Cloud",
+      "week": "Week 4",
+      "category": "Technology",
+      "summary": "Infrastructure choices determine where and how a digital service runs, with trade-offs in cost, control, flexibility, and risk.",
+      "explanation": "Digital services depend on compute, storage, networks, software, and security. Organizations can run these capabilities on premises, use cloud services, or combine both in a hybrid design. Cloud services can offer rapid scaling and reduce the need to operate physical hardware, while on-premises environments may offer greater direct control or fit particular constraints. No option is automatically best: evaluate the workload, service requirements, security obligations, skills, migration effort, and total operating cost.",
+      "takeaways": [
+        "Choose infrastructure based on workload and business requirements.",
+        "Compare total cost, operational responsibility, control, scalability, and risk.",
+        "Plan migration and ongoing service operation, not just the initial move."
+      ],
+      "concepts": [
+        {"term": "On-premises", "definition": "Infrastructure operated in facilities controlled by the organization."},
+        {"term": "Cloud computing", "definition": "On-demand access to computing resources delivered as services, commonly over a network."},
+        {"term": "Hybrid infrastructure", "definition": "An environment that combines on-premises systems with cloud services."},
+        {"term": "Scalability", "definition": "The ability of a system to handle changing demand by adjusting available capacity."}
+      ],
+      "questions": [
+        {"id": "infrastructure-1", "prompt": "What is the best basis for choosing between on-premises, cloud, and hybrid infrastructure?", "choices": ["A single rule that cloud is always cheaper", "The workload's needs, cost, control, skills, and risk", "The provider's advertising", "The number of teams in the organization"], "answer": 1, "explanation": "Infrastructure is a management trade-off; the choice depends on workload and organizational constraints."},
+        {"id": "infrastructure-2", "prompt": "Which capability is commonly associated with cloud services?", "choices": ["On-demand adjustment of computing capacity", "No operational responsibility", "Guaranteed zero cost", "No need to consider security"], "answer": 0, "explanation": "Cloud services commonly provide elastic, on-demand access to resources, though they do not remove all customer responsibilities."},
+        {"id": "infrastructure-3", "prompt": "A service is moving to the cloud. Which item should be included in the decision?", "choices": ["Only the initial migration date", "Migration effort and ongoing operating responsibilities", "Only the new provider's logo", "Whether the office has enough desks"], "answer": 1, "explanation": "A sound choice accounts for both transition work and long-term operations."}
+      ]
+    },
+    {
+      "id": "project-management",
+      "title": "IT Project Management",
+      "week": "Project fundamentals",
+      "category": "Delivery",
+      "summary": "Projects are temporary efforts that deliver a defined result, constrained by scope, time, cost, quality, and risk.",
+      "explanation": "A project moves an idea toward a unique deliverable through deliberate planning and coordination. Establish a clear goal, identify what is in and out of scope, understand stakeholders, and agree on deliverables and constraints. A project differs from ongoing operations: it has a defined beginning and end, while operations repeatedly deliver or support services. Predictive planning is useful when requirements are stable; adaptive approaches are useful when learning and changing needs are expected.",
+      "takeaways": [
+        "Define the desired outcome and boundaries before coordinating tasks.",
+        "Identify stakeholders, deliverables, schedule, cost, and risks.",
+        "Choose a delivery approach that fits uncertainty and the rate of change."
+      ],
+      "concepts": [
+        {"term": "Project", "definition": "A temporary effort undertaken to create a unique product, service, or result."},
+        {"term": "Scope", "definition": "The agreed boundaries of project work, including what is included and excluded."},
+        {"term": "Stakeholder", "definition": "A person or group affected by a project or able to influence its outcome."},
+        {"term": "Deliverable", "definition": "A tangible or verifiable result produced by project work."}
+      ],
+      "questions": [
+        {"id": "project-management-1", "prompt": "Which statement best distinguishes a project from operations?", "choices": ["A project is temporary and creates a defined result; operations are ongoing", "Projects never have stakeholders", "Operations always have a fixed end date", "A project is any work done by an IT employee"], "answer": 0, "explanation": "Projects are temporary and deliver a unique outcome; operations sustain recurring services and work."},
+        {"id": "project-management-2", "prompt": "Why define what is out of scope?", "choices": ["To make project goals less clear", "To establish boundaries and manage expectations", "To avoid identifying stakeholders", "To guarantee there will be no changes"], "answer": 1, "explanation": "Explicit exclusions reduce ambiguity and help manage requests and expectations."},
+        {"id": "project-management-3", "prompt": "A project has uncertain requirements and frequent customer feedback. Which approach is generally a better fit?", "choices": ["Adaptive, short feedback cycles", "A fixed plan that cannot be revisited", "No planning or review", "Operations-only tracking"], "answer": 0, "explanation": "Adaptive delivery uses short cycles and feedback to refine work as understanding changes."}
+      ]
+    },
+    {
+      "id": "agile",
+      "title": "Agile, Scrum & Kanban",
+      "week": "Week 6",
+      "category": "Delivery",
+      "summary": "Agile emphasizes feedback and adaptation; Scrum organizes work into short sprints, while Kanban visualizes and limits work in progress.",
+      "explanation": "Agile is a way of working that values collaboration, usable outcomes, customer feedback, and responding to change. Scrum is a lightweight framework that organizes work into time-boxed sprints with planning, a daily coordination event, a review, and a retrospective. Kanban makes workflow visible and uses work-in-progress limits to reduce overload and expose bottlenecks. These are practical approaches, not guarantees: teams still need clear goals, quality practices, and communication.",
+      "takeaways": [
+        "Deliver small useful increments and use feedback to adapt.",
+        "Use Scrum events to plan, inspect results, and improve the team's process.",
+        "Use Kanban visibility and WIP limits to improve flow and reduce multitasking."
+      ],
+      "concepts": [
+        {"term": "Agile", "definition": "An adaptive approach to delivering value through collaboration, feedback, and incremental work."},
+        {"term": "Sprint", "definition": "A fixed-length Scrum iteration in which a team works toward a usable increment and sprint goal."},
+        {"term": "Kanban", "definition": "A method for visualizing workflow and improving the flow of work, often with explicit WIP limits."},
+        {"term": "Work in progress (WIP) limit", "definition": "A cap on the number of work items allowed in a workflow stage at one time."}
+      ],
+      "questions": [
+        {"id": "agile-1", "prompt": "A team is repeatedly overloaded by starting many tasks at once. Which Kanban practice can help?", "choices": ["Increase the number of simultaneous tasks", "Set a work-in-progress limit", "Stop visualizing the workflow", "Remove all task ownership"], "answer": 1, "explanation": "A WIP limit constrains how much work is active at once and helps teams surface bottlenecks."},
+        {"id": "agile-2", "prompt": "What is a key purpose of a Scrum retrospective?", "choices": ["Inspect and improve how the team works", "Approve the annual IT budget", "Replace the sprint review", "Assign every business decision to the Scrum team"], "answer": 0, "explanation": "The retrospective focuses on learning and improving the team's process."},
+        {"id": "agile-3", "prompt": "A major customer requirement changes during delivery. What response best fits an adaptive mindset?", "choices": ["Ignore the feedback because the plan is fixed", "Assess the change and adapt priorities based on value and impact", "Cancel all testing", "Add the requirement without discussing trade-offs"], "answer": 1, "explanation": "Agile teams respond to change deliberately, considering value and consequences rather than blindly accepting or rejecting it."}
+      ]
+    },
+    {
+      "id": "itsm",
+      "title": "IT Service Management",
+      "week": "Week 8",
+      "category": "Operations",
+      "summary": "ITSM helps teams operate and improve services through defined support channels, ticket categories, and controlled changes.",
+      "explanation": "Launching a system is not the end of IT work: users need a dependable service over time. IT service management organizes support, restoration, investigation, standard requests, and planned changes. A service desk provides a clear contact point and records, classifies, prioritizes, and routes work. An incident is an unplanned interruption; a service request is a standard user need; a problem is an underlying cause; and a change is a planned modification managed with appropriate risk controls.",
+      "takeaways": [
+        "Use a clear service-desk entry point and consistent ticket records.",
+        "Distinguish incidents, service requests, problems, and changes.",
+        "Restore service promptly while investigating recurring causes and managing change risk."
+      ],
+      "concepts": [
+        {"term": "IT service management (ITSM)", "definition": "The coordinated practices used to design, deliver, support, and improve IT services."},
+        {"term": "Incident", "definition": "An unplanned interruption to a service or reduction in its quality."},
+        {"term": "Problem", "definition": "The underlying cause, or potential cause, of one or more incidents."},
+        {"term": "Service request", "definition": "A user request for a standard service action, information, or access."},
+        {"term": "Change", "definition": "A planned addition, modification, or removal that could affect an IT service."}
+      ],
+      "questions": [
+        {"id": "itsm-1", "prompt": "A checkout service stops working unexpectedly. What type of ticket is this?", "choices": ["A service request", "An incident", "A problem record only", "A planned change"], "answer": 1, "explanation": "An unplanned interruption or reduction in service quality is an incident."},
+        {"id": "itsm-2", "prompt": "Users need standard password resets. How should these requests generally be classified?", "choices": ["Incidents", "Problems", "Service requests", "Emergency changes"], "answer": 2, "explanation": "A standard request for help or access is a service request."},
+        {"id": "itsm-3", "prompt": "A system fails every Friday at the same time. Which record type focuses on finding the recurring underlying cause?", "choices": ["Problem", "Routine service request", "Customer satisfaction score", "Sprint goal"], "answer": 0, "explanation": "Problem management investigates root causes behind recurring incidents."}
+      ]
+    },
+    {
+      "id": "risk-security",
+      "title": "IT Risk & Information Security",
+      "week": "Week 9",
+      "category": "Risk & security",
+      "summary": "Risk management identifies what could go wrong, estimates likelihood and impact, and selects controls that protect confidentiality, integrity, and availability.",
+      "explanation": "Risk analysis starts with an asset and considers threats, vulnerabilities, possible events, and their consequences. A simple likelihood-by-impact matrix helps compare and prioritize risks; its scores are ordinal aids, not precise probabilities or financial forecasts. Controls reduce likelihood, impact, or both. Security decisions support confidentiality (access only by authorized parties), integrity (data remains accurate and unaltered), and availability (systems and data are accessible when needed).",
+      "takeaways": [
+        "Connect assets, threats, vulnerabilities, events, and impacts in a risk scenario.",
+        "Use likelihood and impact to support prioritization, not to claim false precision.",
+        "Select controls that address confidentiality, integrity, and availability needs."
+      ],
+      "concepts": [
+        {"term": "Risk", "definition": "The possibility that an event will affect objectives, commonly considered through likelihood and impact."},
+        {"term": "Threat", "definition": "A potential cause of harm to an asset or system."},
+        {"term": "Vulnerability", "definition": "A weakness that a threat could exploit or that could contribute to an adverse event."},
+        {"term": "Control", "definition": "A safeguard or measure that reduces risk likelihood, impact, or both."},
+        {"term": "CIA triad", "definition": "The security objectives of confidentiality, integrity, and availability."}
+      ],
+      "questions": [
+        {"id": "risk-security-1", "prompt": "A risk matrix gives likelihood 4 and impact 3. Using likelihood × impact, what is the score?", "choices": ["7", "12", "1", "43"], "answer": 1, "explanation": "The illustrative matrix score is 4 × 3 = 12. It is a prioritization aid, not a precise loss estimate."},
+        {"id": "risk-security-2", "prompt": "A database is changed without authorization, making its records inaccurate. Which CIA objective is most directly affected?", "choices": ["Confidentiality", "Integrity", "Availability", "Capacity"], "answer": 1, "explanation": "Integrity concerns the accuracy and trustworthiness of data and systems."},
+        {"id": "risk-security-3", "prompt": "In a risk scenario, an employee account without multi-factor authentication is best described as what?", "choices": ["A vulnerability", "An impact", "An asset owner", "A service request"], "answer": 0, "explanation": "The missing safeguard is a weakness that a threat may take advantage of, so it is a vulnerability."}
+      ]
+    },
+    {
+      "id": "team-orchestration",
+      "title": "IT Teams & Communication",
+      "week": "Week 10",
+      "category": "People & organization",
+      "summary": "Effective IT teams coordinate specialist work with clear ownership, communication routines, decision records, and escalation paths.",
+      "explanation": "Technology delivery depends on collaboration across developers, operations, security, QA, service desk, product, and management. A RACI matrix can clarify who is Responsible for doing work, Accountable for the outcome, Consulted for input, and Informed of progress. Communication should fit the situation: brief coordination for routine work, written records for technical decisions, concise impact updates for stakeholders, and a designated channel and lead for incidents. A matrix supports coordination but does not replace teamwork.",
+      "takeaways": [
+        "Clarify role ownership and decision paths across specialist teams.",
+        "Use communication channels and detail appropriate to the situation.",
+        "Keep decision records and incident updates actionable and easy to follow."
+      ],
+      "concepts": [
+        {"term": "RACI", "definition": "A responsibility-mapping model: Responsible, Accountable, Consulted, and Informed."},
+        {"term": "Responsible", "definition": "The person or role that performs the work."},
+        {"term": "Accountable (RACI)", "definition": "The role that owns the final outcome; ordinarily one accountable owner is assigned per activity."},
+        {"term": "Escalation path", "definition": "The defined route for raising an issue to someone with the authority or expertise to resolve it."},
+        {"term": "Decision record", "definition": "A written note of a decision's context, options, rationale, and owner."}
+      ],
+      "questions": [
+        {"id": "team-orchestration-1", "prompt": "In a RACI matrix, who performs the task?", "choices": ["Responsible", "Accountable", "Consulted", "Informed"], "answer": 0, "explanation": "Responsible identifies the person or role carrying out the work."},
+        {"id": "team-orchestration-2", "prompt": "What information is most useful in a technical decision record?", "choices": ["Context, options, rationale, and owner", "Only the names of people in the meeting", "A list of unrelated tickets", "A promise that decisions will never change"], "answer": 0, "explanation": "Recording context, considered options, rationale, and ownership makes decisions understandable later."},
+        {"id": "team-orchestration-3", "prompt": "During a major service incident, which communication practice is most useful?", "choices": ["Use a designated channel, clear incident lead, and time-stamped updates", "Send unrelated updates to every available channel", "Wait until the incident is over to communicate", "Avoid assigning ownership"], "answer": 0, "explanation": "A focused channel, clear coordination, and timely updates reduce confusion during incident response."}
+      ]
+    },
+    {
+      "id": "performance",
+      "title": "IT Performance, KPIs & SLAs",
+      "week": "Week 11",
+      "category": "Measurement",
+      "summary": "Useful IT performance measures connect service data to business goals and guide decisions instead of rewarding activity for its own sake.",
+      "explanation": "A metric is a measured quantity; a KPI is a measure selected because it helps assess progress toward an important objective. A target states the desired level, while an SLA is an agreed service commitment. Measures such as availability, response time, resolution time, and SLA compliance require clear definitions and consistent measurement windows. Dashboards should identify data sources, owners, and actions when performance misses a target. Pair quantitative measures with context: a high ticket-closure count can hide repeat issues or poor user outcomes.",
+      "takeaways": [
+        "Connect a KPI and its target to an organizational objective.",
+        "Define measurement windows, data sources, owners, and follow-up actions.",
+        "Interpret measures in context; avoid optimizing a number at the expense of service quality."
+      ],
+      "concepts": [
+        {"term": "Metric", "definition": "A measured quantity used to describe an activity or result."},
+        {"term": "Key performance indicator (KPI)", "definition": "A selected measure used to assess progress toward an important objective."},
+        {"term": "Service-level agreement (SLA)", "definition": "An agreement that defines a service commitment and how it is measured."},
+        {"term": "Availability", "definition": "The proportion of a defined time period during which a service is usable."},
+        {"term": "Mean time to resolution", "definition": "The average elapsed time from a defined start point until issues are resolved."}
+      ],
+      "questions": [
+        {"id": "performance-1", "prompt": "A service was scheduled for 720 minutes and was down for 3.6 minutes. Approximately what was its availability?", "choices": ["95%", "99.5%", "99%", "0.5%"], "answer": 1, "explanation": "Availability = (720 − 3.6) / 720 × 100 = 99.5%."},
+        {"id": "performance-2", "prompt": "Which statement best distinguishes a KPI from a metric?", "choices": ["Every metric is automatically a KPI", "A KPI is a metric selected to track progress toward an important objective", "A KPI is a type of service desk", "Metrics cannot be measured"], "answer": 1, "explanation": "A KPI is deliberately tied to a key objective; not every available metric is decision-useful."},
+        {"id": "performance-3", "prompt": "A team closes many tickets, but users repeatedly reopen them. What is the best interpretation?", "choices": ["The closure count alone may reward activity without measuring successful outcomes", "The team should stop measuring anything", "Every reopened ticket is a planned change", "The service is necessarily meeting its SLA"], "answer": 0, "explanation": "A volume metric can be misleading when it does not reflect quality or whether the user issue was resolved."}
+      ]
+    }
+  ],
+  "glossary": [
+    {"term": "Accountability", "definition": "Ownership of a final outcome and the obligation to answer for it.", "lecture_id": "accountability"},
+    {"term": "Agile", "definition": "An adaptive approach that delivers value incrementally and uses feedback to adjust.", "lecture_id": "agile"},
+    {"term": "Availability", "definition": "The proportion of a defined period during which a service is usable.", "lecture_id": "performance"},
+    {"term": "Business-IT alignment", "definition": "The fit between business priorities and IT goals, services, and investments.", "lecture_id": "foundations"},
+    {"term": "Change", "definition": "A planned addition, modification, or removal that could affect an IT service.", "lecture_id": "itsm"},
+    {"term": "CIA triad", "definition": "The information-security objectives confidentiality, integrity, and availability.", "lecture_id": "risk-security"},
+    {"term": "Cloud computing", "definition": "On-demand access to computing resources delivered as services.", "lecture_id": "infrastructure"},
+    {"term": "Control", "definition": "A safeguard that reduces the likelihood or impact of risk.", "lecture_id": "risk-security"},
+    {"term": "Deliverable", "definition": "A tangible or verifiable result produced by project work.", "lecture_id": "project-management"},
+    {"term": "Governance", "definition": "Decision rights, oversight, and accountability that guide IT behavior and investment.", "lecture_id": "strategy-governance"},
+    {"term": "Incident", "definition": "An unplanned interruption to a service or reduction in its quality.", "lecture_id": "itsm"},
+    {"term": "Integrity", "definition": "The property that data and systems remain accurate and unaltered without authorization.", "lecture_id": "risk-security"},
+    {"term": "IT service", "definition": "A capability that helps users or customers achieve an outcome.", "lecture_id": "foundations"},
+    {"term": "ITSM", "definition": "Practices for designing, delivering, supporting, and improving IT services.", "lecture_id": "itsm"},
+    {"term": "Key performance indicator (KPI)", "definition": "A selected measure used to assess progress toward an important objective.", "lecture_id": "performance"},
+    {"term": "Kanban", "definition": "A method for visualizing workflow and improving flow, often with WIP limits.", "lecture_id": "agile"},
+    {"term": "Metric", "definition": "A measured quantity used to describe an activity or result.", "lecture_id": "performance"},
+    {"term": "Problem", "definition": "An underlying cause, or potential cause, of one or more incidents.", "lecture_id": "itsm"},
+    {"term": "Project", "definition": "A temporary effort undertaken to create a unique product, service, or result.", "lecture_id": "project-management"},
+    {"term": "RACI", "definition": "A responsibility-mapping model: Responsible, Accountable, Consulted, and Informed.", "lecture_id": "team-orchestration"},
+    {"term": "Risk", "definition": "The possibility that an event will affect objectives, considered through likelihood and impact.", "lecture_id": "risk-security"},
+    {"term": "Scope", "definition": "The agreed boundaries of project work, including inclusions and exclusions.", "lecture_id": "project-management"},
+    {"term": "Service-level agreement (SLA)", "definition": "An agreement defining a service commitment and how it is measured.", "lecture_id": "performance"},
+    {"term": "Service request", "definition": "A request for a standard service action, information, or access.", "lecture_id": "itsm"},
+    {"term": "Sprint", "definition": "A fixed-length Scrum iteration in which a team works toward a goal and usable increment.", "lecture_id": "agile"},
+    {"term": "Stakeholder", "definition": "A person or group affected by a project or able to influence its outcome.", "lecture_id": "project-management"},
+    {"term": "Threat", "definition": "A potential cause of harm to an asset or system.", "lecture_id": "risk-security"},
+    {"term": "Vulnerability", "definition": "A weakness that can contribute to or be exploited in an adverse event.", "lecture_id": "risk-security"},
+    {"term": "Work in progress (WIP) limit", "definition": "A cap on the number of items allowed in a workflow stage at once.", "lecture_id": "agile"}
+  ]
+}
