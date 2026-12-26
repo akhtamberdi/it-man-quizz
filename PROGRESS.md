@@ -23,22 +23,22 @@ Updated: 2026-12-26
 
 ### 3. Question bank and quiz engine
 
-- Current bank is still the original 30 single-answer multiple-choice questions (three per module).
-- Create at least 40 distinct tagged questions per module plus 60 cross-module questions, meeting the requested difficulty mix and question-type variety.
-- Include per-option rationales, calculation tolerance, partial-credit multi-select, ordering/matching/classification, case sets, and rubrics for short answers.
-- Randomize safely and validate counts, answer keys, source references, explanations, tags, duplicates, and calculations.
+- Expanded the bank to 330 source-tagged single-answer questions (33 per lecture); lecture quizzes offer 30 at a time.
+- Quiz pages show one question at a time with a navigator. Finishing grades only answered questions and reviews only those answers.
+- Remaining: build the broader 460+ tagged bank, varied question types, per-option rationales, calculation tolerance, partial credit, case sets, and short-answer rubrics.
 
 ### 4. Mock exams and analytics
 
-- Current exam remains a randomized 20-question set without a timer or practical section.
-- Add three fixed exams and adjustable randomized exams with theory and practical parts, timer, navigator, flags, and auto-submit.
-- Add module/difficulty/concept results, time-per-question, and links to targeted revision.
+- The randomized 20-question exam now samples across all ten lectures, guaranteeing at least one question from each topic; the minimum exam size is ten.
+- Remaining: add fixed exams, timer, practical sections, flags/auto-submit, detailed analytics, and targeted revision links.
 - State clearly that the real final format is unknown.
 
 ### 5. Study experience and progress
 
+- Enlarged the interface and reading typography; added two accessible SVG diagrams to every lecture guide.
+- Remaining: complete the dashboard, themes, local progress/settings, weak-spots practice, flashcards, study plans, and the rest of the learning tools below.
 - Redesign the dashboard as the requested command center, including user-set exam date, readiness, module status, weak concepts, and module connections.
-- Add light/dark themes, keyboard command palette, accessible diagrams, and non-interruptive mastery/streak indicators.
+- Add light/dark themes, keyboard command palette, and non-interruptive mastery/streak indicators.
 - Add resilient localStorage progress/settings with export, import, reset, and deep links.
 - Implement weak-spots repetition, flashcards, printable cram sheet, 7-day/1-day plans, and the oral defense trainer.
 - Extend glossary entries with examples, contrast links, filtering, and self-test mode.
@@ -56,4 +56,4 @@ Updated: 2026-12-26
 
 ## Current checkpoint
 
-The original API, glossary, quizzes, and mock exam remain available. No placeholder questions or labs were added. The next implementation phase is the tagged question bank and quiz engine.
+The lecture guide improvements, larger type scale, visual diagrams, one-question quiz navigation, and all-topic mock exam coverage are implemented. The question bank currently has 330 questions (33 per lecture); the broader question-type and analytics requirements remain unfinished.

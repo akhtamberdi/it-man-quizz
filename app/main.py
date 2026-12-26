@@ -24,11 +24,100 @@ STUDY_GUIDES = {
     )
 }
 LECTURES = {lecture["id"]: lecture for lecture in CONTENT["lectures"]}
+
+
+def fact_label(text: str) -> str:
+    for separator in (" = ", ": ", ";"):
+        if separator in text:
+            return text.split(separator, 1)[0].strip()
+    words = text.split()
+    return " ".join(words[:7])
+
+
 QUESTION_BANK = {}
+LECTURE_QUESTION_BANK: dict[str, list[dict[str, Any]]] = {}
 for lecture in CONTENT["lectures"]:
+    lecture_id = lecture["id"]
+    guide = STUDY_GUIDES[lecture_id]
+    LECTURE_QUESTION_BANK[lecture_id] = []
     for question in lecture["questions"]:
-        question["lecture_id"] = lecture["id"]
+        question["lecture_id"] = lecture_id
+        question.setdefault("source", guide.concepts_source)
+        question.setdefault("concept", lecture["concepts"][0]["term"])
+        question.setdefault("difficulty", "recall")
         QUESTION_BANK[question["id"]] = question
+        LECTURE_QUESTION_BANK[lecture_id].append(question)
+
+    facts = [
+        {
+            "label": concept["term"],
+            "text": concept["definition"],
+            "source": guide.concepts_source,
+        }
+        for concept in lecture["concepts"]
+    ]
+    facts.extend(
+        {
+            "label": fact_label(item.text),
+            "text": item.text,
+            "source": item.source,
+        }
+        for item in guide.must_memorize
+    )
+    facts.extend(
+        {
+            "label": note.title,
+            "text": note.body.split(". ", 1)[0].rstrip(".") + ".",
+            "source": note.source,
+        }
+        for note in guide.notes
+    )
+    unique_facts = []
+    seen_labels = set()
+    for fact in facts:
+        normalized_label = fact["label"].casefold().strip().rstrip(".:")
+        if normalized_label in seen_labels:
+            continue
+        seen_labels.add(normalized_label)
+        unique_facts.append(fact)
+        if len(unique_facts) == 10:
+            break
+    if len(unique_facts) < 10:
+        raise ValueError(f"{lecture_id} needs at least 10 distinct sourced quiz facts")
+
+    templates = (
+        "What best describes “{label}”?",
+        "Which statement matches the lecture’s guidance on “{label}”?",
+        "A student is reviewing “{label}”. Which point should they remember?",
+    )
+    for fact_index, fact in enumerate(unique_facts):
+        distractors = [
+            item
+            for index, item in enumerate(unique_facts)
+            if index != fact_index
+        ]
+        for template_index, template in enumerate(templates):
+            selected_distractors = [
+                distractors[(fact_index + template_index + offset) % len(distractors)]
+                for offset in range(3)
+            ]
+            options = [fact["text"], *(item["text"] for item in selected_distractors)]
+            answer_index = (fact_index + template_index) % len(options)
+            options[0], options[answer_index] = options[answer_index], options[0]
+            question_id = f"{lecture_id}-guide-{fact_index + 1:02d}-{template_index + 1}"
+            question = {
+                "id": question_id,
+                "lecture_id": lecture_id,
+                "prompt": template.format(label=fact["label"]),
+                "choices": options,
+                "answer": answer_index,
+                "explanation": f"{fact['text']} (Source: {fact['source']})",
+                "source": fact["source"],
+                "concept": fact["label"],
+                "difficulty": ("recall", "understanding", "application")[template_index],
+            }
+            QUESTION_BANK[question_id] = question
+            LECTURE_QUESTION_BANK[lecture_id].append(question)
 
 app = FastAPI(
     title="IT Management Study Hub",
@@ -48,6 +137,9 @@ def public_question(question: dict[str, Any]) -> dict[str, Any]:
         "lecture_id": question["lecture_id"],
         "prompt": question["prompt"],
         "choices": question["choices"],
+        "source": question.get("source"),
+        "concept": question.get("concept"),
+        "difficulty": question.get("difficulty"),
     }
 
 
@@ -70,7 +162,7 @@ def list_lectures() -> list[dict[str, Any]]:
             "week": lecture["week"],
             "category": lecture["category"],
             "summary": lecture["summary"],
-            "question_count": len(lecture["questions"]),
+            "question_count": len(LECTURE_QUESTION_BANK[lecture["id"]]),
         }
         for lecture in CONTENT["lectures"]
     ]
@@ -124,7 +216,7 @@ def get_quiz(
         lecture = LECTURES.get(lecture_id)
         if lecture is None:
             raise HTTPException(status_code=404, detail="Lecture not found")
-        pool = lecture["questions"]
+        pool = LECTURE_QUESTION_BANK[lecture_id]
         mode = "lecture"
     else:
         pool = list(QUESTION_BANK.values())
@@ -136,12 +228,19 @@ def get_quiz(
 
 @app.get("/api/mock-exam", tags=["practice"])
 def get_mock_exam(
-    count: int = Query(default=20, ge=1, le=50),
+    count: int = Query(default=20, ge=10, le=50),
 ) -> dict[str, Any]:
-    selected = random.sample(
-        list(QUESTION_BANK.values()),
-        k=min(count, len(QUESTION_BANK)),
-    )
+    selected = [
+        random.choice(LECTURE_QUESTION_BANK[lecture_id])
+        for lecture_id in LECTURES
+    ]
+    remaining = [
+        question
+        for question in QUESTION_BANK.values()
+        if question not in selected
+    ]
+    selected.extend(random.sample(remaining, k=min(count - len(selected), len(remaining))))
+    random.shuffle(selected)
     return {
         "mode": "mock_exam",
         "suggested_minutes": 30,

@@ -1,6 +1,6 @@
 # IT Management Study Hub
 
-A study website built with FastAPI and vanilla JavaScript. It includes slide-referenced study guides for ten IT Management lecture topics, key concepts, selected-lecture quizzes, a mixed mock exam, and a searchable glossary.
+A study website built with FastAPI and vanilla JavaScript. It includes slide-referenced study guides for ten IT Management lecture topics, visual diagrams, selected-lecture quizzes, an all-topic mock exam, and a searchable glossary. Text and controls use a larger reading scale, and quizzes show one question at a time.
 
 The study notes and questions are original summaries based on the topics and text in the local lecture slides. The original PDFs are intentionally excluded from Git; they remain in `IT-in-Management-Lectures-Full/` on the local machine.
 
@@ -41,8 +41,8 @@ The Dockerfile and `render.yaml` remain available for other hosting options. Bef
 - `GET /api/lectures` — lecture catalog
 - `GET /api/lectures/{lecture_id}` — slide-referenced guide, notes, and key concepts
 - `GET /api/lectures/{lecture_id}/explanations/{prompt_index}` — reveal a self-explanation model answer
-- `GET /api/quiz?lecture_id={id}&limit=5` — a quiz for one lecture; omit `lecture_id` for mixed practice
-- `GET /api/mock-exam?count=20` — mixed course exam questions
-- `POST /api/quiz/grade` — grade submitted question IDs and answers
+- `GET /api/quiz?lecture_id={id}&limit=30` — up to 30 sourced questions for one lecture; omit `lecture_id` for mixed practice
+- `GET /api/mock-exam?count=20` — mixed exam with at least one question from every lecture (minimum count: 10)
+- `POST /api/quiz/grade` — grade only the submitted question IDs and answers
 - `GET /api/glossary?search={term}` — searchable glossary
 

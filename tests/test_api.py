@@ -64,14 +64,37 @@ class StudyApiTests(unittest.TestCase):
     def test_quiz_is_scoped_to_selected_lecture_and_hides_answers(self):
         quiz = get_quiz(lecture_id="agile", limit=20)
         self.assertEqual(quiz["mode"], "lecture")
-        self.assertEqual(len(quiz["questions"]), 3)
+        self.assertEqual(len(quiz["questions"]), 20)
         self.assertTrue(all(item["lecture_id"] == "agile" for item in quiz["questions"]))
         self.assertTrue(all("answer" not in item for item in quiz["questions"]))
+        self.assertTrue(all(item["source"] for item in quiz["questions"]))
+
+    def test_every_lecture_has_at_least_thirty_unique_questions(self):
+        lectures = list_lectures()
+        self.assertTrue(all(lecture["question_count"] >= 30 for lecture in lectures))
+        for lecture in lectures:
+            quiz = get_quiz(lecture_id=lecture["id"], limit=50)
+            questions = quiz["questions"]
+            with self.subTest(lecture=lecture["id"]):
+                self.assertGreaterEqual(len(questions), 30)
+                self.assertEqual(len({item["id"] for item in questions}), len(questions))
+                self.assertTrue(all(item["source"] for item in questions))
+                self.assertTrue(
+                    all(len(item["choices"]) == len(set(item["choices"])) for item in questions)
+                )
 
     def test_mock_exam_mixes_topics_and_respects_requested_count(self):
         exam = get_mock_exam(count=20)
         self.assertEqual(len(exam["questions"]), 20)
-        self.assertGreater(len({item["lecture_id"] for item in exam["questions"]}), 1)
+        self.assertEqual(len({item["lecture_id"] for item in exam["questions"]}), 10)
+
+    def test_shortest_mock_exam_still_covers_every_lecture(self):
+        exam = get_mock_exam(count=10)
+        self.assertEqual(len(exam["questions"]), 10)
+        self.assertEqual(
+            {item["lecture_id"] for item in exam["questions"]},
+            {lecture["id"] for lecture in CONTENT["lectures"]},
+        )
 
     def test_grading_reports_score_and_explanation(self):
         question = QUESTION_BANK["itsm-1"]

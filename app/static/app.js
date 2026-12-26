@@ -5,6 +5,8 @@ const state = {
   view: "home",
   quiz: null,
   graded: null,
+  questionIndex: 0,
+  resultQuestionIds: [],
   lecture: null,
 };
 
@@ -17,6 +19,49 @@ const viewLabels = {
   glossary: "Glossary",
 };
 
+const lessonDiagrams = {
+  foundations: [
+    { title: "Four parts create business value", kind: "cards", items: ["People", "Technology", "Processes", "Business needs", "Business value"], caption: "Technology works best when it fits the people, processes, and goals around it." },
+    { title: "A manager’s decision path", kind: "flow", items: ["Understand the need", "Check impact and risk", "Prioritize", "Choose a response", "Review the value"], caption: "Diagnose before choosing a tool or spending money." },
+  ],
+  accountability: [
+    { title: "Roles have different accountabilities", kind: "cards", items: ["CIO · strategy and investment", "CTO · technology direction", "Project manager · delivery", "Team lead · daily coordination"], caption: "The organization’s structure should make ownership visible." },
+    { title: "Make ownership explicit with RACI", kind: "flow", items: ["Define the activity", "Name who performs it", "Assign one owner", "Share advice and updates"], caption: "Responsible does the work; Accountable owns the outcome." },
+  ],
+  "strategy-governance": [
+    { title: "Turn goals into measurable outcomes", kind: "flow", items: ["Business goal", "IT goal", "Initiative", "Measure", "Business result"], caption: "Each step should connect back to the goal it supports." },
+    { title: "Strategy and governance answer different questions", kind: "cards", items: ["Strategy · what and why", "Governance · who and how", "Portfolio · what comes first", "Measures · did value arrive?"], caption: "Clear decision rights help investments stay aligned." },
+  ],
+  infrastructure: [
+    { title: "Think in service layers", kind: "flow", items: ["User devices", "Network", "Compute and storage", "Platform and software", "Service"], caption: "Security, monitoring, and backup support every layer." },
+    { title: "Compare options with weighted criteria", kind: "cards", items: ["Availability · 30%", "Cost · 25%", "Scalability · 25%", "Security · 20%"], caption: "Score each option against the same criteria and weights." },
+  ],
+  "project-management": [
+    { title: "A project moves from definition to delivery", kind: "flow", items: ["Charter the work", "Plan scope and risks", "Build the deliverable", "Check constraints", "Close and learn"], caption: "A project is temporary work that creates a unique result." },
+    { title: "Project constraints affect each other", kind: "cards", items: ["Scope", "Time", "Cost", "Quality"], caption: "Changing one constraint can affect the others." },
+  ],
+  agile: [
+    { title: "Agile uses short feedback loops", kind: "flow", items: ["Select useful work", "Build an increment", "Get feedback", "Adapt priorities"], caption: "Repeat the cycle to deliver value and learn." },
+    { title: "Kanban makes flow visible", kind: "flow", items: ["To do", "In progress · WIP limit", "Review", "Done"], caption: "A crowded stage can reveal a bottleneck." },
+  ],
+  itsm: [
+    { title: "A support ticket follows a clear path", kind: "flow", items: ["Report", "Classify", "Prioritize", "Respond and restore", "Review"], caption: "Keep the user informed while work moves through the process." },
+    { title: "Classify before you act", kind: "cards", items: ["Incident · service disruption", "Request · standard need", "Problem · underlying cause", "Change · planned modification"], caption: "Different ticket types need different handling." },
+  ],
+  "risk-security": [
+    { title: "Reason from a threat to a treatment", kind: "flow", items: ["Threat", "Vulnerability", "Risk to an objective", "Control", "Residual risk"], caption: "Controls reduce likelihood, impact, or both." },
+    { title: "The CIA security objectives", kind: "cards", items: ["Confidentiality", "Integrity", "Availability"], caption: "A control should protect the objective at risk." },
+  ],
+  "team-orchestration": [
+    { title: "Coordinate work with clear ownership", kind: "flow", items: ["Agree on the outcome", "Assign an owner", "Share the right update", "Escalate when needed"], caption: "Use a defined channel, owner, and escalation path." },
+    { title: "A useful message answers five questions", kind: "cards", items: ["Who needs it?", "What do they need to know?", "When?", "Which channel?", "Who sends it?"], caption: "Match communication to the audience and urgency." },
+  ],
+  performance: [
+    { title: "Measure, compare, improve", kind: "flow", items: ["Business goal", "Choose a KPI", "Measure consistently", "Compare with target", "Improve the service"], caption: "A useful measure supports a decision, not just a report." },
+    { title: "Availability calculation", kind: "flow", items: ["Scheduled time", "Subtract counted downtime", "Divide by scheduled time", "Multiply by 100", "Availability %"], caption: "Define the period and what downtime counts before comparing results." },
+  ],
+};
+
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (char) => ({
     "&": "&amp;",
@@ -25,6 +70,59 @@ function escapeHtml(value) {
     '"': "&quot;",
     "'": "&#39;",
   })[char]);
+}
+
+function wrapSvgLabel(label, maxLength = 19) {
+  const words = label.split(/\s+/);
+  const lines = [];
+  let line = "";
+  for (const word of words) {
+    if (line && `${line} ${word}`.length > maxLength) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = line ? `${line} ${word}` : word;
+    }
+  }
+  if (line) lines.push(line);
+  return lines.slice(0, 3);
+}
+
+function renderLessonDiagram(lectureId, diagram, index, source) {
+  const markerId = `arrow-${lectureId}-${index}`;
+  const isFlow = diagram.kind === "flow";
+  const nodeWidth = isFlow ? 170 : 460;
+  const nodeHeight = 82;
+  const columns = isFlow ? diagram.items.length : 2;
+  const gap = isFlow ? (1000 - 44 - nodeWidth * diagram.items.length) / Math.max(1, diagram.items.length - 1) : 18;
+  const positions = diagram.items.map((_, itemIndex) => isFlow
+    ? 22 + itemIndex * (nodeWidth + gap)
+    : 22 + (itemIndex % columns) * (nodeWidth + gap));
+  const yPositions = diagram.items.map((_, itemIndex) => isFlow ? 57 : 22 + Math.floor(itemIndex / columns) * 92);
+  const nodes = diagram.items.map((label, itemIndex) => {
+    const x = positions[itemIndex];
+    const y = yPositions[itemIndex];
+    const lines = wrapSvgLabel(label, isFlow ? 18 : 42);
+    const text = lines.map((line, lineIndex) =>
+      `<tspan x="${x + nodeWidth / 2}" dy="${lineIndex === 0 ? 0 : 20}">${escapeHtml(line)}</tspan>`
+    ).join("");
+    const connector = isFlow && itemIndex < diagram.items.length - 1
+      ? `<path d="M ${x + nodeWidth + 3} ${y + nodeHeight / 2} H ${x + nodeWidth + gap - 7}" class="diagram-arrow" marker-end="url(#${markerId})"/>`
+      : "";
+    return `${connector}<g><rect x="${x}" y="${y}" width="${nodeWidth}" height="${nodeHeight}" rx="16" class="diagram-node diagram-node-${itemIndex % 4}"/><circle cx="${x + 25}" cy="${y + 25}" r="13" class="diagram-number"/><text x="${x + 25}" y="${y + 30}" text-anchor="middle" class="diagram-number-text">${itemIndex + 1}</text><text x="${x + nodeWidth / 2}" y="${y + nodeHeight / 2 + (lines.length > 1 ? -5 : 6)}" text-anchor="middle" class="diagram-label">${text}</text></g>`;
+  }).join("");
+  const height = isFlow ? 190 : Math.ceil(diagram.items.length / columns) * 92 + 35;
+  return `
+    <figure class="lesson-diagram">
+      <figcaption><span class="diagram-icon" aria-hidden="true">✦</span><div><h3>${escapeHtml(diagram.title)}</h3><p>${escapeHtml(diagram.caption)}</p></div></figcaption>
+      <div class="diagram-scroll"><svg viewBox="0 0 1000 ${height}" role="img" aria-labelledby="${markerId}-title ${markerId}-desc">
+        <title id="${markerId}-title">${escapeHtml(diagram.title)}</title>
+        <desc id="${markerId}-desc">${escapeHtml(diagram.items.join(isFlow ? " then " : ", "))}</desc>
+        <defs><marker id="${markerId}" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" class="diagram-arrow-head"/></marker></defs>
+        ${nodes}
+      </svg></div>
+      <span class="source-tag">SOURCE · ${escapeHtml(source)}</span>
+    </figure>`;
 }
 
 async function api(path, options = {}) {
@@ -105,6 +203,9 @@ async function openLecture(id) {
     <button class="text-button" data-view="lectures">← Back to lecture library</button>
     <div class="module-heading"><span class="eyebrow">${escapeHtml(guide.module)} &nbsp;·&nbsp; ${escapeHtml(guide.week)} &nbsp;·&nbsp; ${escapeHtml(lecture.category)}</span><h1>${escapeHtml(lecture.title)}</h1><p class="page-intro">${escapeHtml(lecture.summary)}</p></div>
     <article class="content-card summary-card"><div class="section-title-row"><h2>60-second summary</h2><span class="reading-time">QUICK REVIEW</span></div><p>${escapeHtml(guide.summary_60s)}</p>${sourceTag(guide.summary_source)}</article>
+    <section class="lesson-visuals" aria-label="Visual lesson diagrams">
+      ${(lessonDiagrams[lecture.id] || []).map((diagram, index) => renderLessonDiagram(lecture.id, diagram, index, guide.concepts_source)).join("")}
+    </section>
     <div class="guide-layout">
       <div class="guide-main">
         <section class="guide-section"><div class="section-heading"><h2>Full notes</h2><span class="week-tag">${guide.notes.length} sections</span></div>
@@ -129,36 +230,59 @@ async function openLecture(id) {
 }
 
 function renderQuestions(questions, result = null) {
-  return questions.map((question, index) => {
-    const gradedResult = result?.results.find((item) => item.id === question.id);
-    const selected = gradedResult?.selected_answer ?? state.quiz.answers[question.id];
-    return `
-      <article class="question-card" data-question="${escapeHtml(question.id)}">
-        <p class="question-title"><span class="question-number">${String(index + 1).padStart(2, "0")}</span>${escapeHtml(question.prompt)}</p>
-        <div class="answer-list">${question.choices.map((choice, choiceIndex) => {
-          const isCorrect = gradedResult && choiceIndex === gradedResult.correct_answer;
-          const isIncorrect = gradedResult && selected === choiceIndex && !gradedResult.is_correct;
-          const disabled = result ? "disabled" : "";
-          return `<label class="answer-option${isCorrect ? " correct" : ""}${isIncorrect ? " incorrect" : ""}">
-            <input type="radio" name="${escapeHtml(question.id)}" value="${choiceIndex}" ${selected === choiceIndex ? "checked" : ""} ${disabled}>
-            <span>${escapeHtml(choice)}</span>
-          </label>`;
-        }).join("")}</div>
-        ${gradedResult ? `<div class="answer-feedback"><strong>${gradedResult.is_correct ? "That's right." : `Correct answer: ${escapeHtml(gradedResult.correct_choice)}`}</strong> ${escapeHtml(gradedResult.explanation)}</div>` : ""}
-      </article>`;
-  }).join("");
+  const question = questions[state.questionIndex];
+  if (!question) return "";
+  const gradedResult = result?.results.find((item) => item.id === question.id);
+  const selected = gradedResult?.selected_answer ?? state.quiz.answers[question.id];
+  return `
+    <article class="question-card" data-question="${escapeHtml(question.id)}">
+      <p class="question-title"><span class="question-number">${String(state.questionIndex + 1).padStart(2, "0")}</span>${escapeHtml(question.prompt)}</p>
+      <div class="answer-list">${question.choices.map((choice, choiceIndex) => {
+        const isCorrect = gradedResult && choiceIndex === gradedResult.correct_answer;
+        const isIncorrect = gradedResult && selected === choiceIndex && !gradedResult.is_correct;
+        const disabled = result ? "disabled" : "";
+        return `<label class="answer-option${isCorrect ? " correct" : ""}${isIncorrect ? " incorrect" : ""}">
+          <input type="radio" name="${escapeHtml(question.id)}" value="${choiceIndex}" ${selected === choiceIndex ? "checked" : ""} ${disabled}>
+          <span>${escapeHtml(choice)}</span>
+        </label>`;
+      }).join("")}</div>
+      ${gradedResult ? `<div class="answer-feedback"><strong>${gradedResult.is_correct ? "That's right." : `Correct answer: ${escapeHtml(gradedResult.correct_choice)}`}</strong> ${escapeHtml(gradedResult.explanation)}</div>` : ""}
+      ${question.source ? `<span class="source-tag">SOURCE · ${escapeHtml(question.source)}</span>` : ""}
+    </article>`;
 }
 
 function renderQuiz() {
   if (!state.quiz) return renderPracticeSetup();
   const isExam = state.quiz.mode === "mock_exam";
+  const questions = state.graded
+    ? state.quiz.questions.filter((question) => state.resultQuestionIds.includes(question.id))
+    : state.quiz.questions;
+  state.questionIndex = Math.min(state.questionIndex, questions.length - 1);
+  const answeredCount = Object.keys(state.quiz.answers).length;
   const title = isExam ? "Mock exam" : state.quiz.mode === "lecture" ? "Lecture quiz" : "Practice quiz";
   const result = state.graded;
   appRoot.innerHTML = `
-    <div class="quiz-header"><div><span class="eyebrow">${isExam ? "MIXED COURSE REVIEW" : "QUICK KNOWLEDGE CHECK"}</span><h1>${title}</h1><p class="page-intro" style="margin:5px 0 0">${isExam ? `A mixed set of ${state.quiz.questions.length} questions from across the course. Suggested time: 30 minutes.` : `${state.quiz.questions.length} questions. Choose an answer for each, then check your understanding.`}</p></div><div class="quiz-progress"><strong>${state.quiz.questions.length}</strong> questions</div></div>
-    ${result ? `<div class="result-banner"><span class="result-score">${result.score}/${result.total}</span><div><strong>${result.score === result.total ? "Excellent work!" : result.score / result.total >= .7 ? "Good progress." : "Keep practicing."}</strong><p>Review the explanations below, then try another set if you like.</p></div></div>` : ""}
-    <section class="question-list">${renderQuestions(state.quiz.questions, result)}</section>
-    <div class="page-actions">${result ? `<button class="primary-btn" data-action="${isExam ? "new-exam" : "new-quiz"}">Try another set&nbsp; →</button>` : `<button class="primary-btn" data-action="submit-quiz">Check answers&nbsp; →</button>`}<button class="secondary-btn" data-view="${isExam ? "home" : "practice"}">${isExam ? "Exit exam" : "Back to quiz setup"}</button></div>`;
+    <div class="quiz-header">
+      <div><span class="eyebrow">${result ? "YOUR RESULTS" : isExam ? "MIXED COURSE REVIEW · ALL TOPICS" : "QUICK KNOWLEDGE CHECK"}</span><h1>${title}</h1><p class="page-intro">${result ? `Your score uses only the ${result.total} question${result.total === 1 ? "" : "s"} you answered.` : isExam ? "One question at a time, with questions mixed from every lecture. End the test whenever you are ready." : "One question per page. You can move on and return to unanswered questions."}</p></div>
+      <div class="quiz-progress"><strong>${result ? result.total : answeredCount}</strong> / ${questions.length}<span>${result ? " answered questions" : " answered"}</span></div>
+    </div>
+    ${result ? `<div class="result-banner"><span class="result-score">${result.score}/${result.total}</span><div><strong>${result.score === result.total ? "Excellent work!" : result.score / result.total >= .7 ? "Good progress." : "Keep practicing."}</strong><p>Review your answered questions below. Unanswered questions were not included.</p></div></div>` : ""}
+    <section class="question-list">${renderQuestions(questions, result)}</section>
+    <div class="quiz-navigation">
+      <button class="secondary-btn" data-action="previous-question" ${state.questionIndex === 0 ? "disabled" : ""}>← Previous</button>
+      <span class="question-position">Question ${state.questionIndex + 1} of ${questions.length}</span>
+      <button class="secondary-btn" data-action="next-question" ${state.questionIndex === questions.length - 1 ? "disabled" : ""}>Next →</button>
+      ${result
+        ? state.questionIndex === questions.length - 1
+          ? `<button class="primary-btn end-test-btn" data-action="${isExam ? "new-exam" : "new-quiz"}">Try another set →</button>`
+          : ""
+        : `<button class="primary-btn end-test-btn" data-action="submit-quiz">${isExam ? "End test" : "Finish quiz"} · ${answeredCount} answered</button>`}
+    </div>
+    <nav class="question-palette" aria-label="Question navigation">${questions.map((question, index) => {
+      const isAnswered = result ? state.resultQuestionIds.includes(question.id) : Object.hasOwn(state.quiz.answers, question.id);
+      return `<button class="question-dot${index === state.questionIndex ? " current" : ""}${isAnswered ? " answered" : ""}" data-action="go-question" data-index="${index}" aria-label="Go to question ${index + 1}${isAnswered ? ", answered" : ", unanswered"}" aria-current="${index === state.questionIndex ? "step" : "false"}">${String(index + 1).padStart(2, "0")}</button>`;
+    }).join("")}</nav>
+    ${result ? `<div class="page-actions"><button class="secondary-btn" data-view="${isExam ? "home" : "practice"}">${isExam ? "Exit exam" : "Back to quiz setup"}</button></div>` : ""}`;
 }
 
 function renderPracticeSetup() {
@@ -173,28 +297,31 @@ function renderPracticeSetup() {
 }
 
 async function startQuiz(lectureId = null, mode = "practice") {
-  const endpoint = mode === "mock_exam" ? "/api/mock-exam?count=20" : `/api/quiz?limit=5${lectureId ? `&lecture_id=${encodeURIComponent(lectureId)}` : ""}`;
+  const endpoint = mode === "mock_exam" ? "/api/mock-exam?count=20" : `/api/quiz?limit=${lectureId ? 30 : 10}${lectureId ? `&lecture_id=${encodeURIComponent(lectureId)}` : ""}`;
   state.quiz = await api(endpoint);
   state.quiz.answers = {};
   state.graded = null;
+  state.questionIndex = 0;
+  state.resultQuestionIds = [];
   setView(mode === "mock_exam" ? "exam" : "practice");
   renderQuiz();
 }
 
 async function submitQuiz() {
-  const answers = {};
-  appRoot.querySelectorAll(".question-card").forEach((card) => {
-    const selected = card.querySelector('input[type="radio"]:checked');
-    if (selected) answers[card.dataset.question] = Number(selected.value);
-  });
-  state.quiz.answers = answers;
+  const questionIds = Object.keys(state.quiz.answers);
+  if (!questionIds.length) {
+    showError(new Error("Answer at least one question before ending; only answered questions are scored."));
+    return;
+  }
+  state.resultQuestionIds = questionIds;
   state.graded = await api("/api/quiz/grade", {
     method: "POST",
     body: JSON.stringify({
-      question_ids: state.quiz.questions.map((question) => question.id),
-      answers,
+      question_ids: questionIds,
+      answers: state.quiz.answers,
     }),
   });
+  state.questionIndex = 0;
   renderQuiz();
 }
 
@@ -225,7 +352,7 @@ document.addEventListener("click", async (event) => {
       if (view === "home") renderHome();
       if (view === "lectures") renderLibrary();
       if (view === "practice") { state.quiz = null; state.graded = null; renderPracticeSetup(); }
-      if (view === "exam") { state.quiz = null; state.graded = null; renderQuiz(); }
+      if (view === "exam") await startQuiz(null, "mock_exam");
       if (view === "glossary") await renderGlossary();
       return;
     }
@@ -249,6 +376,21 @@ document.addEventListener("click", async (event) => {
     if (action.dataset.action === "submit-quiz") await submitQuiz();
     if (action.dataset.action === "new-quiz") { state.quiz = null; state.graded = null; setView("practice"); renderPracticeSetup(); }
     if (action.dataset.action === "new-exam") await startQuiz(null, "mock_exam");
+    if (action.dataset.action === "previous-question") {
+      state.questionIndex = Math.max(0, state.questionIndex - 1);
+      renderQuiz();
+    }
+    if (action.dataset.action === "next-question") {
+      const total = state.graded
+        ? state.quiz.questions.filter((question) => state.resultQuestionIds.includes(question.id)).length
+        : state.quiz.questions.length;
+      state.questionIndex = Math.min(total - 1, state.questionIndex + 1);
+      renderQuiz();
+    }
+    if (action.dataset.action === "go-question") {
+      state.questionIndex = Number(action.dataset.index);
+      renderQuiz();
+    }
   } catch (error) {
     showError(error);
   }
