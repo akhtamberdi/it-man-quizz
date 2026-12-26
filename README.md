@@ -21,9 +21,17 @@ Open [http://localhost:8000](http://localhost:8000). The API documentation is av
 python -m unittest discover -s tests -v
 ```
 
-## Deploy
+## Deploy to Vercel
 
-The app is container-ready. Deploy it to a Docker-compatible host or connect this repository to Render and use the included `render.yaml` Blueprint. The container honors the host-provided `PORT` environment variable. Before making a deployment public, review the study content and confirm that it is appropriate to publish.
+The app is configured for Vercel's Python runtime. In the Vercel dashboard:
+
+1. Sign in with GitHub and import `akhtamberdi/it-man-quizz`.
+2. Keep the project root set to `/` and the production branch set to `main`.
+3. Choose a project name (for example, `it-man-quizz`) and deploy. Vercel will assign an available `*.vercel.app` address.
+
+The Python version and FastAPI entrypoint are pinned in `.python-version` and `pyproject.toml`. The app serves its UI and API from the same FastAPI application, so no separate frontend build or environment variables are required.
+
+The Dockerfile and `render.yaml` remain available for other hosting options. Before making a deployment public, review the study content and confirm that it is appropriate to publish.
 
 ## API
 
