@@ -7,6 +7,8 @@ const state = {
   graded: null,
   questionIndex: 0,
   resultQuestionIds: [],
+  feedbackByQuestion: {},
+  checkingAnswers: {},
   lecture: null,
 };
 
@@ -233,22 +235,39 @@ function renderQuestions(questions, result = null) {
   const question = questions[state.questionIndex];
   if (!question) return "";
   const gradedResult = result?.results.find((item) => item.id === question.id);
-  const selected = gradedResult?.selected_answer ?? state.quiz.answers[question.id];
+  const feedback = gradedResult || state.feedbackByQuestion[question.id];
+  const selected = feedback?.selected_answer ?? state.quiz.answers[question.id];
+  const rationale = feedback?.explanation.replace(` (Source: ${question.source})`, "");
+  const feedbackTitle = feedback?.is_correct
+    ? "Correct!"
+    : rationale?.includes(feedback.correct_choice)
+      ? "Not quite."
+      : `Not quite. The correct answer is: ${feedback?.correct_choice}`;
   return `
     <article class="question-card" data-question="${escapeHtml(question.id)}">
       <p class="question-title"><span class="question-number">${String(state.questionIndex + 1).padStart(2, "0")}</span>${escapeHtml(question.prompt)}</p>
       <div class="answer-list">${question.choices.map((choice, choiceIndex) => {
-        const isCorrect = gradedResult && choiceIndex === gradedResult.correct_answer;
-        const isIncorrect = gradedResult && selected === choiceIndex && !gradedResult.is_correct;
-        const disabled = result ? "disabled" : "";
+        const isCorrect = feedback && choiceIndex === feedback.correct_answer;
+        const isIncorrect = feedback && selected === choiceIndex && !feedback.is_correct;
+        const disabled = result || feedback || state.checkingAnswers[question.id] ? "disabled" : "";
         return `<label class="answer-option${isCorrect ? " correct" : ""}${isIncorrect ? " incorrect" : ""}">
           <input type="radio" name="${escapeHtml(question.id)}" value="${choiceIndex}" ${selected === choiceIndex ? "checked" : ""} ${disabled}>
           <span>${escapeHtml(choice)}</span>
         </label>`;
       }).join("")}</div>
-      ${gradedResult ? `<div class="answer-feedback"><strong>${gradedResult.is_correct ? "That's right." : `Correct answer: ${escapeHtml(gradedResult.correct_choice)}`}</strong> ${escapeHtml(gradedResult.explanation)}</div>` : ""}
+      ${state.checkingAnswers[question.id] ? `<div class="answer-feedback pending" role="status">Checking your answer…</div>` : ""}
+      ${feedback ? `<div class="answer-feedback${feedback.is_correct ? " correct-feedback" : " incorrect-feedback"}" role="status"><strong>${escapeHtml(feedbackTitle)}</strong> ${escapeHtml(rationale)}</div>` : ""}
       ${question.source ? `<span class="source-tag">SOURCE · ${escapeHtml(question.source)}</span>` : ""}
     </article>`;
+}
+
+function refreshQuestionCard() {
+  const questionList = appRoot.querySelector(".question-list");
+  if (!questionList || !state.quiz) return;
+  const questions = state.graded
+    ? state.quiz.questions.filter((question) => state.resultQuestionIds.includes(question.id))
+    : state.quiz.questions;
+  questionList.innerHTML = renderQuestions(questions, state.graded);
 }
 
 function renderQuiz() {
@@ -263,7 +282,7 @@ function renderQuiz() {
   const result = state.graded;
   appRoot.innerHTML = `
     <div class="quiz-header">
-      <div><span class="eyebrow">${result ? "YOUR RESULTS" : isExam ? "MIXED COURSE REVIEW · ALL TOPICS" : "QUICK KNOWLEDGE CHECK"}</span><h1>${title}</h1><p class="page-intro">${result ? `Your score uses only the ${result.total} question${result.total === 1 ? "" : "s"} you answered.` : isExam ? "One question at a time, with questions mixed from every lecture. End the test whenever you are ready." : "One question per page. You can move on and return to unanswered questions."}</p></div>
+      <div><span class="eyebrow">${result ? "YOUR RESULTS" : isExam ? "MIXED COURSE REVIEW · ALL TOPICS" : "QUICK KNOWLEDGE CHECK"}</span><h1>${title}</h1><p class="page-intro">${result ? `Your score uses only the ${result.total} question${result.total === 1 ? "" : "s"} you answered.` : isExam ? "One question at a time, with questions mixed from every lecture. End the test whenever you are ready." : "One question per page. Choose an answer to see its explanation right away."}</p></div>
       <div class="quiz-progress"><strong>${result ? result.total : answeredCount}</strong> / ${questions.length}<span>${result ? " answered questions" : " answered"}</span></div>
     </div>
     ${result ? `<div class="result-banner"><span class="result-score">${result.score}/${result.total}</span><div><strong>${result.score === result.total ? "Excellent work!" : result.score / result.total >= .7 ? "Good progress." : "Keep practicing."}</strong><p>Review your answered questions below. Unanswered questions were not included.</p></div></div>` : ""}
@@ -288,7 +307,7 @@ function renderQuiz() {
 function renderPracticeSetup() {
   appRoot.innerHTML = `
     <span class="eyebrow">RETRIEVAL PRACTICE</span><h1>Practice quiz</h1>
-    <p class="page-intro">Focus on a lecture or mix questions from across the course. You'll see an explanation after you submit your answers.</p>
+    <p class="page-intro">Focus on a lecture or mix questions from across the course. Practice quizzes reveal an explanation as soon as you choose an answer.</p>
     <article class="content-card" style="max-width:650px">
       <h2>Choose what to practice</h2><p style="margin:0 0 15px">Select a lecture for a focused set, or practice across all topics.</p>
       <div class="toolbar" style="margin-bottom:13px"><select class="select-input" id="practice-lecture" aria-label="Choose a lecture"><option value="">All lecture topics</option>${state.lectures.map((item) => `<option value="${escapeHtml(item.id)}">${escapeHtml(item.title)}</option>`).join("")}</select><button class="primary-btn" data-action="start-quiz">Start quiz&nbsp; →</button></div>
@@ -303,6 +322,8 @@ async function startQuiz(lectureId = null, mode = "practice") {
   state.graded = null;
   state.questionIndex = 0;
   state.resultQuestionIds = [];
+  state.feedbackByQuestion = {};
+  state.checkingAnswers = {};
   setView(mode === "mock_exam" ? "exam" : "practice");
   renderQuiz();
 }
@@ -405,6 +426,43 @@ document.addEventListener("input", async (event) => {
     }
   } catch (error) {
     showError(error);
+  }
+});
+
+document.addEventListener("change", async (event) => {
+  const answerInput = event.target;
+  if (
+    !answerInput.matches('.question-card input[type="radio"]')
+    || !state.quiz
+    || state.quiz.mode === "mock_exam"
+    || state.graded
+  ) return;
+
+  const quiz = state.quiz;
+  const questionId = answerInput.name;
+  const selectedAnswer = Number(answerInput.value);
+  quiz.answers[questionId] = selectedAnswer;
+  state.checkingAnswers[questionId] = true;
+  refreshQuestionCard();
+
+  try {
+    const result = await api("/api/quiz/grade", {
+      method: "POST",
+      body: JSON.stringify({
+        question_ids: [questionId],
+        answers: { [questionId]: selectedAnswer },
+      }),
+    });
+    if (state.quiz === quiz) {
+      state.feedbackByQuestion[questionId] = result.results[0];
+    }
+  } catch (error) {
+    showError(error);
+  } finally {
+    if (state.quiz === quiz) {
+      delete state.checkingAnswers[questionId];
+      refreshQuestionCard();
+    }
   }
 });
 

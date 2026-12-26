@@ -336,6 +336,9 @@ h3 { font-size: 20px; }
 .answer-option { min-height: 76px; align-items: flex-start; gap: 13px; padding: 17px 19px; border-radius: 12px; font-size: 17px; line-height: 1.65; }
 .answer-option input { width: 19px; height: 19px; flex: 0 0 auto; margin: 2px 0 0; }
 .answer-feedback { padding: 16px 18px; border-radius: 10px; font-size: 15px; line-height: 1.75; margin-top: 22px; }
+.answer-feedback.correct-feedback { border: 1px solid #b8dfc9; background: #effaf4; color: #285d43; }
+.answer-feedback.incorrect-feedback { border: 1px solid #f0c9c4; background: #fff4f2; color: #75423d; }
+.answer-feedback.pending { border: 1px solid #d5e4ef; background: #f3f8fc; color: #4a6378; }
 .result-banner { gap: 20px; padding: 20px 24px; border-radius: 14px; margin: 20px 0; }
 .result-score { font-size: 34px; }
 .result-banner p { font-size: 15px; }
@@ -391,13 +394,17 @@ h3 { font-size: 20px; }
   .question-card { min-height: 0; padding: 23px 17px; }
   .question-title { font-size: 22px; gap: 10px; }
   .question-number { flex-basis: 39px; width: 39px; height: 39px; }
-  .answer-option { min-height: 62px; padding: 14px; font-size: 16px; }
+  .answer-list { gap: 10px; }
+  .answer-option { min-height: 72px; padding: 16px; font-size: 17px; }
+  .answer-option input { width: 22px; height: 22px; }
   .quiz-progress { min-width: 105px; padding: 12px; }
   .quiz-navigation { grid-template-columns: 1fr 1fr; }
   .question-position { grid-column: 1 / -1; grid-row: 1; }
-  .quiz-navigation .primary-btn, .quiz-navigation .secondary-btn { min-height: 46px; padding: 10px 12px; font-size: 14px; }
+  .quiz-navigation .primary-btn, .quiz-navigation .secondary-btn { min-height: 50px; padding: 11px 12px; font-size: 15px; }
   .quiz-navigation .end-test-btn { grid-column: 1 / -1; justify-self: stretch; }
-  .question-dot { width: 40px; height: 40px; }
+  .question-palette { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-inline: contain; padding: 4px 3px 11px; scroll-snap-type: x proximity; }
+  .question-dot { flex: 0 0 46px; width: 46px; height: 46px; scroll-snap-align: start; }
+  .answer-feedback { margin-top: 16px; padding: 16px; font-size: 16px; line-height: 1.7; }
   .lesson-diagram { padding: 16px 14px 10px; }
   .lesson-diagram figcaption h3 { font-size: 18px; }
   .lesson-diagram figcaption p { font-size: 14px; }

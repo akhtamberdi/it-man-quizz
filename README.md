@@ -1,6 +1,6 @@
 # IT Management Study Hub
 
-A study website built with FastAPI and vanilla JavaScript. It includes slide-referenced study guides for ten IT Management lecture topics, visual diagrams, selected-lecture quizzes, an all-topic mock exam, and a searchable glossary. Text and controls use a larger reading scale, and quizzes show one question at a time.
+A study website built with FastAPI and vanilla JavaScript. It includes slide-referenced study guides for ten IT Management lecture topics, visual diagrams, selected-lecture quizzes, an all-topic mock exam, and a searchable glossary. Text and controls use a larger reading scale, and quizzes show one question at a time. Practice quizzes explain each answer immediately; mock exams reveal answers in the end-of-test review.
 
 The study notes and questions are original summaries based on the topics and text in the local lecture slides. The original PDFs are intentionally excluded from Git; they remain in `IT-in-Management-Lectures-Full/` on the local machine.
 

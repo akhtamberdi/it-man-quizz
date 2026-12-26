@@ -24,7 +24,8 @@ Updated: 2026-12-26
 ### 3. Question bank and quiz engine
 
 - Expanded the bank to 330 source-tagged single-answer questions (33 per lecture); lecture quizzes offer 30 at a time.
-- Quiz pages show one question at a time with a navigator. Finishing grades only answered questions and reviews only those answers.
+- Quiz pages show one question at a time with a navigator. Practice quizzes reveal feedback immediately after each answer; mock exams reveal it at end-of-test review.
+- Mobile quiz controls use larger touch targets and a horizontal question navigator. Finishing grades only answered questions and reviews only those answers.
 - Remaining: build the broader 460+ tagged bank, varied question types, per-option rationales, calculation tolerance, partial credit, case sets, and short-answer rubrics.
 
 ### 4. Mock exams and analytics
@@ -35,7 +36,7 @@ Updated: 2026-12-26
 
 ### 5. Study experience and progress
 
-- Enlarged the interface and reading typography; added two accessible SVG diagrams to every lecture guide.
+- Enlarged the interface and reading typography; added two accessible SVG diagrams to every lecture guide. Mobile quiz pages have larger answer targets and no page-level horizontal overflow.
 - Remaining: complete the dashboard, themes, local progress/settings, weak-spots practice, flashcards, study plans, and the rest of the learning tools below.
 - Redesign the dashboard as the requested command center, including user-set exam date, readiness, module status, weak concepts, and module connections.
 - Add light/dark themes, keyboard command palette, and non-interruptive mastery/streak indicators.
@@ -56,4 +57,4 @@ Updated: 2026-12-26
 
 ## Current checkpoint
 
-The lecture guide improvements, larger type scale, visual diagrams, one-question quiz navigation, and all-topic mock exam coverage are implemented. The question bank currently has 330 questions (33 per lecture); the broader question-type and analytics requirements remain unfinished.
+The lecture guide improvements, larger type scale, visual diagrams, one-question quiz navigation, immediate practice feedback, and all-topic mock exam coverage are implemented. The question bank currently has 330 questions (33 per lecture); the broader question-type and analytics requirements remain unfinished.
